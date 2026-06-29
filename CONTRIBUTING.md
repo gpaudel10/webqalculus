@@ -18,6 +18,7 @@ Keep unpublished research topics at the domain level unless they have been appro
 Run the static package check:
 
 ```powershell
+python -B scripts/security_check.py
 python -B scripts/package_site.py --output dist/validation
 ```
 

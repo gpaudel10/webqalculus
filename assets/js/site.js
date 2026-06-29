@@ -1,4 +1,42 @@
 const contactForm = document.querySelector("#contact-form");
+const themeToggle = document.querySelector(".theme-toggle");
+
+const updateThemeToggle = () => {
+  if (!themeToggle) {
+    return;
+  }
+
+  const isDark = document.documentElement.dataset.theme === "dark";
+  const label = themeToggle.querySelector(".theme-toggle-label");
+  const icon = themeToggle.querySelector(".theme-toggle-icon");
+
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
+  label.textContent = isDark ? "Light" : "Dark";
+  icon.textContent = isDark ? "☀" : "◐";
+};
+
+if (themeToggle) {
+  updateThemeToggle();
+
+  themeToggle.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+
+    if (nextTheme === "dark") {
+      document.documentElement.dataset.theme = "dark";
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+
+    try {
+      localStorage.setItem("qalculus-theme", nextTheme);
+    } catch {
+      // The theme still changes for this page when storage is unavailable.
+    }
+
+    updateThemeToggle();
+  });
+}
 
 if (contactForm) {
   contactForm.addEventListener("submit", (event) => {

@@ -32,6 +32,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ├── .well-known/       Security contact metadata
 ├── assets/
 │   ├── css/           Modular styles and the main import entrypoint
+│   ├── fonts/         Self-hosted Inter webfont
 │   ├── images/        Logo and social image assets
 │   └── js/            Small browser behaviours
 ├── documents/         Public technical and website documents
@@ -60,11 +61,24 @@ The current verified foundation is the bounded distributed Mahalanobis batch pat
 
 The contact form does not submit data to a website backend. It prepares an email and opens the visitor's configured email application.
 
+## Theme preference
+
+The homepage uses the light theme by default. The header switch stores the visitor's light or dark choice in browser local storage under `qalculus-theme`. This preference stays on the visitor's device and is not sent to Qalculus Labs.
+
+## Security posture
+
+The public surface is static and has no login, database, upload endpoint, analytics service, or public application API. Inter is self-hosted, so normal page rendering does not contact a third-party font service.
+
+The deployment configuration applies a same-origin Content Security Policy, HSTS, clickjacking and MIME-sniffing protection, cross-origin isolation, a restricted permissions policy, explicit cache rules, and a version-pinned Nginx base image. See [SECURITY.md](SECURITY.md) for private reporting instructions and [documents/security.html](documents/security.html) for the public boundary note.
+
+These controls reduce exposure but are not an independent penetration test or certification. Production security also depends on DNS, TLS, hosting, repository access, deployment credentials, and timely base-image updates.
+
 ## Packaging
 
 Create a provider-neutral static package with:
 
 ```powershell
+python -B scripts/security_check.py
 python -B scripts/package_site.py
 ```
 

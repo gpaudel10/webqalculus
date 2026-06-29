@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 415 275" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">Qalculus Labs mark</title>
+  <desc id="logo-desc">A mathematical curve crossing a geometric letter Q with plotted points and axes.</desc>
+  <rect width="415" height="275" fill="#fcfcfb"/>
+  <path d="M284 47a112 112 0 1 0-31 188" fill="none" stroke="#222e38" stroke-width="15" stroke-linecap="round"/>
+  <path d="M295 61a96 96 0 0 1-16 137" fill="none" stroke="#222e38" stroke-width="15" stroke-linecap="round"/>
+  <path d="M238 205l78 55" fill="none" stroke="#222e38" stroke-width="15" stroke-linecap="square"/>
+  <path d="M89 237c42 5 63-23 82-65 23-52 41-97 81-123 22-14 43-18 65-17" fill="none" stroke="#0a9399" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="89" cy="237" r="10" fill="#0a9399"/>
+  <circle cx="317" cy="32" r="10" fill="#0a9399"/>
+  <path d="M243 115h61M274 94v88" fill="none" stroke="#d2ad47" stroke-width="3" stroke-dasharray="7 8"/>
+  <path d="M270 177c8-5 11-10 13-18" fill="none" stroke="#d2ad47" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="274" cy="114" r="4" fill="#d2ad47"/>
+</svg>

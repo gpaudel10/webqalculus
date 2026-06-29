@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A public white paper explaining the intended Qalculus Data Systems product workflow and evidence model.">
+  <title>Product and workflow white paper — Qalculus Labs</title>
+  <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20260629-2">
+</head>
+<body class="document-page">
+  <header class="document-header">
+    <a class="brand" href="../index.html" aria-label="Qalculus Labs home"><span class="brand-mark"><img src="../assets/images/logo.svg" alt=""></span><span class="brand-name">Qalculus <strong>Labs</strong></span></a>
+    <a class="document-back" href="../index.html#documents">← Public documents</a>
+  </header>
+
+  <main class="brief">
+    <header class="brief-title">
+      <p class="paper-label">PUBLIC WHITE PAPER 01 · 27 JUNE 2026</p>
+      <h1>From a data question<br>to <em>inspectable evidence</em></h1>
+      <p>A client-facing view of the Qalculus Data Systems workflow. It explains the product experience and trust boundary without publishing proprietary implementation detail.</p>
+    </header>
+
+    <aside class="brief-summary" aria-label="Document summary">
+      <div><span>Reading time</span><strong>Approximately 7 minutes</strong></div>
+      <div><span>Product</span><strong>Qalculus Data Systems</strong></div>
+      <div><span>Document type</span><strong>Public workflow overview, not a specification</strong></div>
+    </aside>
+
+    <article class="brief-content">
+      <section>
+        <p class="brief-index">01</p>
+        <div>
+          <h2>The client question</h2>
+          <p>A technical team usually arrives with a concrete question: which observations are structurally unusual, whether a method remains numerically stable, or how an analytical result was produced across a distributed dataset.</p>
+          <p>The product is intended to turn that question into an explicit workflow rather than a chain of hidden notebook cells, copied scripts, and undocumented thresholds.</p>
+        </div>
+      </section>
+
+      <section>
+        <p class="brief-index">02</p>
+        <div>
+          <h2>The four-stage workflow</h2>
+          <ol class="paper-timeline">
+            <li><span>01</span><div><h3>Connect</h3><p>Register a governed source and its access policy. The source remains subject to the client’s infrastructure and data controls.</p></div></li>
+            <li><span>02</span><div><h3>Compose</h3><p>Select an approved mathematical operation, map its inputs, and state parameters explicitly. Validation happens before execution.</p></div></li>
+            <li><span>03</span><div><h3>Execute</h3><p>Send a bounded execution bundle to the approved compute environment. The execution plane performs the distributed work.</p></div></li>
+            <li><span>04</span><div><h3>Inspect</h3><p>Review the outcome together with method identity, parameters, diagnostics, and runtime provenance relevant to that operation.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section>
+        <p class="brief-index">03</p>
+        <div>
+          <h2>What the interface should make visible</h2>
+          <div class="interface-frame" role="img" aria-label="Conceptual product interface showing a workflow canvas, mathematical operation settings, and an evidence panel">
+            <div class="interface-bar"><span></span><span></span><span></span><b>QALCULUS / WORKFLOW REVIEW</b></div>
+            <div class="interface-body">
+              <div class="interface-canvas">
+                <div class="ui-node"><small>SOURCE</small><strong>Governed dataset</strong></div>
+                <i>→</i>
+                <div class="ui-node ui-node-accent"><small>KERNEL</small><strong>Mathematical operation</strong></div>
+                <i>→</i>
+                <div class="ui-node"><small>RESULT</small><strong>Review output</strong></div>
+              </div>
+              <div class="interface-panel"><small>EVIDENCE</small><span></span><span></span><span></span><b>Runtime identity attached</b></div>
+            </div>
+          </div>
+          <p class="paper-caption">Conceptual product view. It communicates the intended interaction model and is not a promise that every pictured control is production-ready.</p>
+        </div>
+      </section>
+
+      <section>
+        <p class="brief-index">04</p>
+        <div>
+          <h2>Result and evidence are different objects</h2>
+          <div class="paper-columns paper-columns-two">
+            <div><b>The result</b><p>The numerical or categorical outcome requested by the workflow: values, counts, distances, flags, or another kernel-specific output.</p></div>
+            <div><b>The evidence</b><p>The context needed to inspect how that result was produced: method version, parameters, diagnostics, execution identity, and bounded provenance.</p></div>
+          </div>
+          <p>Evidence does not make a result automatically correct. It makes the path to that result more visible, reproducible, and reviewable by qualified people.</p>
+        </div>
+      </section>
+
+      <section>
+        <p class="brief-index">05</p>
+        <div>
+          <h2>Trust boundary</h2>
+          <p>Qalculus Labs does not claim that every deployment can guarantee zero data movement. Connectors, logs, failure paths, result policies, and operating environments all affect the boundary.</p>
+          <p>The engineering objective is narrower and testable: for a supported workflow, execute raw-record computation inside an approved environment and return only the bounded outputs and evidence the policy permits.</p>
+        </div>
+      </section>
+
+      <section>
+        <p class="brief-index">06</p>
+        <div>
+          <h2>Path to a serious pilot</h2>
+          <ul class="brief-list">
+            <li>Choose one high-value mathematical workflow with a measurable operational baseline.</li>
+            <li>Define the client’s data, security, performance, and evidence requirements before integration.</li>
+            <li>Run against synthetic or safely de-identified data first.</li>
+            <li>Compare accuracy, reproducibility, cost, and review time against the existing process.</li>
+            <li>Advance only after security and operational acceptance criteria are met.</li>
+          </ul>
+        </div>
+      </section>
+    </article>
+
+    <footer class="brief-footer">
+      <div><span>Conversation</span><p>Have a workflow that needs a more rigorous mathematical layer?</p></div>
+      <a href="mailto:paudelg09@gmail.com?subject=Qalculus%20Data%20Systems%20workflow">Contact Us ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* Readability and mathematical motion pass */
+.console-head small { font-size: 10px; }
+.formula-note { font-size: 11px; }
+.console-record dt { font-size: 9px; }
+.console-record dd { font-size: 12px; }
+.illustration-label { font-size: 9px; }
+.proof-grid span { font-size: 9px; }
+.proof-grid strong { font-size: 13px; }
+.system-label { font-size: 11px; }
+.status-line { font-size: 13px; }
+.scope-panel li { font-size: 13px; }
+.scope-panel li span { font-size: 9px; }
+.ai-list li { font-size: 13px; }
+.ai-list span { font-size: 10px; }
+.state-machine-head { font-size: 10px; }
+.state-machine-head small { font-size: 9px; }
+.state-track article span { font-size: 9px; }
+.state-track article small { font-size: 11px; }
+.research-boundary strong { font-size: 9px; }
+.research-boundary p { font-size: 12px; }
+.paper-system-visual > small { font-size: 9px; }
+.paper-system-copy > span { font-size: 10px; }
+.paper-system-copy p { font-size: 14px; }
+.paper-links a { font-size: 13px; }
+.security-strip span { font-size: 10px; }
+
+.rd-equation { gap: 10px; }
+.rd-equation span {
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.rd-equation i { font-size: 15px; }
+.rd-domains small {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.company-portrait > small { font-size: 10px; }
+.vision-grid strong { font-size: 14px; }
+.vision-grid small {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.paper-label,
+.brief-summary span { font-size: 10px; }
+.paper-diagram span { font-size: 11px; }
+.interface-bar b,
+.interface-panel small,
+.interface-panel b { font-size: 10px; }
+.ui-node small { font-size: 9px; }
+.ui-node strong { font-size: 12px; }
+.brief-footer span { font-size: 10px; }
+
+.ellipse-runner {
+  position: absolute;
+  z-index: 3;
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgba(5, 9, 11, 0.86);
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 6px rgba(98, 230, 222, 0.1), 0 0 20px rgba(98, 230, 222, 0.85);
+  offset-path: ellipse(50% 50% at 50% 50%);
+  offset-rotate: 0deg;
+  animation: ellipse-runner-travel 6.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ellipse-runner {
+    animation-duration: 16s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+@media (max-width: 620px) {
+  .rd-equation span { font-size: 12px; }
+  .rd-domains small { font-size: 12px; }
+  .vision-grid strong { font-size: 14px; }
+  .vision-grid small { font-size: 12px; }
+}

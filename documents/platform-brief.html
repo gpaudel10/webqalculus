@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A public technical brief for Qalculus Data Systems: problem, architecture, evidence, and current boundaries.">
+  <title>Qalculus Data Systems — Public technical brief</title>
+  <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20260629-2">
+</head>
+<body class="document-page">
+  <header class="document-header">
+    <a class="brand" href="../index.html" aria-label="Qalculus Labs home"><span class="brand-mark"><img src="../assets/images/logo.svg" alt=""></span><span class="brand-name">Qalculus <strong>Labs</strong></span></a>
+    <a class="document-back" href="../index.html#documents">← Public documents</a>
+  </header>
+
+  <main class="brief">
+    <header class="brief-title">
+      <p class="paper-label">PUBLIC TECHNICAL BRIEF · 27 JUNE 2026</p>
+      <h1>Qalculus<br><em>Data Systems</em></h1>
+      <p>A mathematically specified analysis layer for governed, distributed data. This brief separates the verified engineering foundation from the product direction still under development.</p>
+    </header>
+
+    <aside class="brief-summary" aria-label="Document summary">
+      <div><span>Audience</span><strong>Technical evaluators and future pilot partners</strong></div>
+      <div><span>Maturity</span><strong>Development platform with a verified foundation</strong></div>
+      <div><span>Evidence</span><strong>Synthetic workloads; no customer deployment claim</strong></div>
+    </aside>
+
+    <article class="brief-content">
+      <section>
+        <p class="brief-index">01</p>
+        <div>
+          <h2>The problem</h2>
+          <p>Organisations already have engines that store, move, and query large datasets. The analytical methods placed on top are often harder to govern: assumptions remain implicit, implementations drift between teams, numerical diagnostics disappear, and results become difficult to reproduce.</p>
+          <p>Qalculus Data Systems is being built as a focused mathematical layer above existing data infrastructure. It is not another warehouse, dashboard suite, or replacement for Apache Spark.</p>
+        </div>
+      </section>
+
+      <section>
+        <p class="brief-index">02</p>
+        <div>
+          <h2>What is different</h2>
+          <div class="paper-columns">
+            <div><b>Methods are explicit</b><p>Workflows identify their mathematical operation, parameters, inputs, and expected output shape.</p></div>
+            <div><b>Execution is separated</b><p>Coordination and governed computation are distinct system responsibilities.</p></div>
+            <div><b>Evidence travels with results</b><p>Method identity, runtime provenance, and relevant numerical diagnostics remain inspectable.</p></div>
+            <div><b>Scope stays narrow</b><p>The system augments established data engines instead of pretending to replace them.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="brief-index">03</p>
+        <div>
+          <h2>System shape</h2>
+          <div class="paper-diagram" role="img" aria-label="A workflow moves from a governed data source through a mathematical kernel to a result with attached evidence">
+            <div><small>01</small><strong>Governed source</strong><span>Customer boundary</span></div>
+            <i>→</i>
+            <div><small>02</small><strong>Typed workflow</strong><span>Method + parameters</span></div>
+            <i>→</i>
+            <div><small>03</small><strong>Execution plane</strong><span>Distributed compute</span></div>
+            <i>→</i>
+            <div class="paper-diagram-accent"><small>04</small><strong>Result + evidence</strong><span>Inspectable outcome</span></div>
+          </div>
+          <p>The intended deployment separates a control plane, which validates and coordinates work, from an execution plane, which runs approved workloads close to governed data.</p>
+        </div>
+      </section>
+
+      <section>
+        <p class="brief-index">04</p>
+        <div>
+          <h2>What has been verified</h2>
+          <p>A bounded batch path has been exercised end to end with synthetic data: a Parquet source was read by Apache Spark 3.5.6, a Mahalanobis-distance workflow completed, and the system returned runtime identity and aggregate outcomes.</p>
+          <div class="paper-callout"><strong>What this proves</strong><p>The control-plane-to-execution-plane architecture can run one real distributed mathematical workflow.</p></div>
+          <div class="paper-callout paper-callout-muted"><strong>What it does not prove</strong><p>General production readiness, broad kernel coverage, customer deployment, performance at every scale, or regulatory compliance.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <p class="brief-index">05</p>
+        <div>
+          <h2>Current product boundary</h2>
+          <ul class="brief-list">
+            <li>One distributed batch slice has live runtime evidence; other capabilities remain at different maturity levels.</li>
+            <li>Raw-data locality is an engineering goal to enforce per workflow, not a universal legal guarantee.</li>
+            <li>Evidence records support inspection; they are not regulatory certificates or third-party attestations.</li>
+            <li>No public client login or production service is offered through this information website.</li>
+          </ul>
+        </div>
+      </section>
+    </article>
+
+    <footer class="brief-footer">
+      <div><span>Next document</span><p>See how a prospective client workflow is intended to operate.</p></div>
+      <a href="workflow-whitepaper.html">Product &amp; workflow white paper ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

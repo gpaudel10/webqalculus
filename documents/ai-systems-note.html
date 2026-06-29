@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A public research note describing the problem space and validation principles for Qalculus AI Systems.">
+  <title>Qalculus AI Systems — Public research note</title>
+  <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20260629-2">
+</head>
+<body class="document-page">
+  <header class="document-header">
+    <a class="brand" href="../index.html" aria-label="Qalculus Labs home"><span class="brand-mark"><img src="../assets/images/logo.svg" alt=""></span><span class="brand-name">Qalculus <strong>Labs</strong></span></a>
+    <a class="document-back" href="../index.html#documents">← Public documents</a>
+  </header>
+
+  <main class="brief">
+    <header class="brief-title">
+      <p class="paper-label">PUBLIC RESEARCH NOTE 01 · 27 JUNE 2026</p>
+      <h1>Qalculus<br><em>AI Systems</em></h1>
+      <p>A separate research programme for efficient, durable memory in long-running AI systems. It is adjacent to Qalculus Data Systems, but it is not presented as a released product.</p>
+    </header>
+
+    <aside class="brief-summary" aria-label="Document summary">
+      <div><span>Status</span><strong>Research and architecture design</strong></div>
+      <div><span>Problem class</span><strong>Long-running agent memory infrastructure</strong></div>
+      <div><span>Disclosure</span><strong>Direction only; implementation details withheld</strong></div>
+    </aside>
+
+    <article class="brief-content">
+      <section>
+        <p class="brief-index">01</p>
+        <div>
+          <h2>Why a separate AI system</h2>
+          <p>Retrieving old text into a prompt is useful, but it makes a model repeatedly process information it may have seen before. As histories grow, cost, latency, relevance, and privacy become system-level problems.</p>
+          <p>Qalculus AI Systems investigates infrastructure below the prompt layer: ways to preserve and restore useful model state while respecting compatibility, quality, and security boundaries.</p>
+        </div>
+      </section>
+
+      <section>
+        <p class="brief-index">02</p>
+        <div>
+          <h2>The research questions</h2>
+          <div class="paper-columns">
+            <div><b>What should persist?</b><p>Distinguish useful state from redundant, noisy, or unsafe history.</p></div>
+            <div><b>When is reuse valid?</b><p>Make model, version, architecture, and execution compatibility explicit.</p></div>
+            <div><b>What quality was lost?</b><p>Measure the effect of selection, compression, and restoration on downstream behaviour.</p></div>
+            <div><b>Who controls the state?</b><p>Design lifecycle, isolation, deletion, and auditability as first-class concerns.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="brief-index">03</p>
+        <div>
+          <h2>Proposed system boundary</h2>
+          <div class="paper-diagram paper-diagram-ai" role="img" aria-label="AI execution produces reusable state that is evaluated, stored, and later restored only when compatible">
+            <div><small>01</small><strong>AI execution</strong><span>Produces candidate state</span></div>
+            <i>→</i>
+            <div><small>02</small><strong>Quality gate</strong><span>Select + measure</span></div>
+            <i>→</i>
+            <div><small>03</small><strong>State store</strong><span>Isolate + govern</span></div>
+            <i>→</i>
+            <div class="paper-diagram-accent"><small>04</small><strong>Compatible restore</strong><span>Reuse with checks</span></div>
+          </div>
+          <p>The system would sit beside model-serving infrastructure rather than inside the Qalculus Data Systems control plane. Shared mathematical libraries may emerge later, but the products should not be coupled before the AI hypothesis is validated.</p>
+        </div>
+      </section>
+
+      <section>
+        <p class="brief-index">04</p>
+        <div>
+          <h2>What must be demonstrated</h2>
+          <ul class="brief-list">
+            <li>A measurable latency or compute advantage over a strong text-retrieval baseline.</li>
+            <li>Bounded quality loss on clearly defined tasks, models, and context distributions.</li>
+            <li>Strict rejection of incompatible or stale reusable state.</li>
+            <li>Tenant isolation, encryption, lifecycle controls, and reliable deletion.</li>
+            <li>Honest failure behaviour when reuse is unsafe or no longer beneficial.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <p class="brief-index">05</p>
+        <div>
+          <h2>Deliberate non-claims</h2>
+          <p>This note does not claim a working database, lossless compression, universal model portability, elimination of hallucinations, or a production-ready security boundary. These are research and engineering questions to test, not features to announce in advance.</p>
+        </div>
+      </section>
+    </article>
+
+    <footer class="brief-footer">
+      <div><span>Programme status</span><p>Qalculus AI Systems remains a separate research and prototyping track.</p></div>
+      <a href="mailto:paudelg09@gmail.com?subject=Qalculus%20AI%20Systems%20research">Contact Us ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

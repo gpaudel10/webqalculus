@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Five small quantum experiments by Qalculus Labs, each checked against a known answer.">
+  <title>The quantum playground | Qalculus Labs</title>
+  <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+  <script src="../assets/js/theme-init.js?v=20261226-3"></script>
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261226-3">
+</head>
+<body class="document-page">
+  <header class="document-header">
+    <a class="brand" href="../index.html"><img src="../assets/images/logo.svg" alt="">Qalculus Labs</a>
+    <a href="../index.html">Back to the website</a>
+  </header>
+
+  <main class="brief">
+    <header class="brief-title">
+      <p class="paper-label">Research note, December 2026</p>
+      <h1>The quantum playground</h1>
+      <p>Five small experiments on free simulators. For each one the right answer was already known, so we could tell whether we had understood it.</p>
+    </header>
+
+    <article class="brief-content">
+      <section>
+        <h2>Why we do this</h2>
+        <p>Quantum mechanics is full of results that sound wrong the first time you hear them. The best way we know to understand one is to build a small version and watch what it does.</p>
+        <p>Everything here runs on free simulators on an ordinary computer. None of it has run on quantum hardware. It is separate from the Data System, and we make no claim that a quantum computer would do our everyday work faster.</p>
+      </section>
+
+      <section>
+        <h2>Finding one item among 32</h2>
+        <p>Grover’s search raises the chance of finding a marked item, round by round. With 32 items, a blind guess is right about 3% of the time. After four rounds the chance is 99.9%. After seven it has fallen back to 21%, so knowing when to stop is part of the method.</p>
+        <p><strong>Checked against:</strong> the exact formula for the chance of success.</p>
+      </section>
+
+      <section>
+        <h2>Two values that trade places</h2>
+        <p>In a system with gain and loss there can be a special setting, called an exceptional point, where two energies become one and so do their states. Change the setting in a loop around that point and the two energies swap. Go around a second time and they return.</p>
+        <p><strong>Checked against:</strong> the known square-root behaviour near the point, and the swap after one loop.</p>
+      </section>
+
+      <section>
+        <h2>A loop that remembers</h2>
+        <p>The energy surfaces of two states can touch at a single point, like the tips of two cones. This happens in molecules. Carry a state once around that point and its sign flips. Carry it around a loop beside the point and nothing happens. The path is what matters.</p>
+        <p><strong>Checked against:</strong> a phase of exactly π for the loop around the point, and 0 for the loop beside it.</p>
+      </section>
+
+      <section>
+        <h2>A qubit that loses energy</h2>
+        <p>Real qubits are never perfectly alone. Here one is driven and loses energy at the same time. With a weak drive it settles smoothly. With a stronger one it swings back and forth on the way. The change between the two is another exceptional point.</p>
+        <p><strong>Checked against:</strong> the exact decay rates.</p>
+      </section>
+
+      <section>
+        <h2>A better way downhill</h2>
+        <p>Training a quantum circuit means adjusting its settings until the energy is as low as possible. The usual method treats every setting alike. The natural gradient first asks how much each one really changes the state.</p>
+        <p>We compared both from five random starts, with the same step size. In three, the natural gradient came much closer to the right answer. In the other two, both methods got stuck in the wrong place. It is a faster way downhill, but it does not save you from the wrong valley.</p>
+        <p><strong>Checked against:</strong> the exact lowest energy.</p>
+      </section>
+
+      <section>
+        <h2>What we would like to try next</h2>
+        <p>First, add noise to the training experiment and see how much of the advantage is left. Then follow the qubit through its exceptional point over time. After that, we would like to run the same circuit on real quantum hardware.</p>
+      </section>
+    </article>
+
+    <footer class="brief-footer">
+      <p><a href="../index.html#quantum">Play with two of them</a>, or <a href="mailto:paudelg09@gmail.com?subject=Quantum%20playground">write to us</a> if you like this kind of thing.</p>
+    </footer>
+  </main>
+</body>
+</html>

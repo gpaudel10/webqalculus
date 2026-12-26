@@ -3,432 +3,319 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#05090b">
-  <meta name="description" content="Qalculus Labs builds customer-controlled mathematical data systems and researches efficient, governable infrastructure for AI memory.">
-  <meta property="og:title" content="Qalculus Labs | Mathematical systems you can inspect">
-  <meta property="og:description" content="Qalculus Data System, Qalculus AI System research, public technical documents, and founder-led mathematical research from Nepal.">
+  <meta name="theme-color" content="#0d4147">
+  <meta name="description" content="Qalculus Labs builds tools for mathematical data analysis that run where your data already is, and studies how AI can solve maths problems and check its own work. Based in Nepal.">
+  <meta property="og:title" content="Qalculus Labs | Mathematics for everyday work">
+  <meta property="og:description" content="Tools for mathematical data analysis that run where your data already is, and research into AI that checks its own mathematics.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://qalculus.info/">
-  <meta property="og:image" content="https://qalculus.info/assets/images/social-card.svg">
-  <title>Qalculus Labs | Mathematical systems you can inspect</title>
+  <meta property="og:image" content="https://qalculus.info/assets/images/social-card.png?v=20261226-3">
+  <title>Qalculus Labs | Mathematics for everyday work</title>
   <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
-  <script src="assets/js/theme-init.js?v=20260629-2"></script>
-  <link rel="stylesheet" href="assets/css/main.css?v=20260629-3">
+  <script src="assets/js/theme-init.js?v=20261226-3"></script>
+  <link rel="stylesheet" href="assets/css/main.css?v=20261226-3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-main">
-      <a class="brand" href="#top" aria-label="Qalculus Labs home">
-        <span class="brand-mark"><img src="assets/images/logo.svg" alt=""></span>
-        <span class="brand-name">Qalculus <strong>Labs</strong></span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#data-system">Data System</a>
-        <a href="#ai-system">AI System</a>
-        <a href="#white-paper">White Paper</a>
-        <a href="#research">R&amp;D</a>
-        <a href="#about-us">About Us</a>
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="assets/images/logo.svg" alt="">Qalculus Labs</a>
+      <nav aria-label="Main">
+        <a href="#data-system">Data</a>
+        <a href="#ai">AI</a>
+        <a href="#quantum">Quantum</a>
+        <a href="#research">Research</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
-
-      <div class="header-actions">
-        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-          <span class="theme-toggle-icon" aria-hidden="true">◐</span>
-          <span class="theme-toggle-label">Dark</span>
-        </button>
-        <a class="button button-header" href="#contact">Get in Touch</a>
-      </div>
+      <button class="motion-toggle" type="button" data-play="Play motion" data-pause="Pause motion">Pause motion</button>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">Dark</button>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-mesh" aria-hidden="true"></div>
-      <div class="horizon horizon-one" aria-hidden="true"></div>
-      <div class="horizon horizon-two" aria-hidden="true"></div>
-
-      <div class="hero-inner page-shell">
-        <div class="hero-copy">
-          <h1>Mathematical systems <em>you can inspect.</em></h1>
-          <p class="hero-lead">We are building tools for mathematical data analysis and researching practical ways to manage memory in long-running AI systems.</p>
-
-          <div class="hero-actions">
-            <a class="button button-primary" href="#contact">Get in Touch <span aria-hidden="true">→</span></a>
-            <a class="button button-quiet" href="#data-system">See the Data System</a>
-          </div>
-
-          <div class="founder-note">
-            <span class="founder-monogram">GP</span>
-            <p><strong>Built from Nepal.</strong><br>Engineering, computational mathematics, and patient research.</p>
+    <section class="hero">
+      <div class="wrap hero-copy">
+        <h1>Mathematics for everyday work.</h1>
+        <p>We’re a small lab in Nepal. We build tools that help people get answers from their data and see how each answer was worked out.</p>
+      </div>
+      <div class="ridge" id="signal"></div>
+      <div class="deep">
+        <div class="wrap try">
+          <p id="ridge-caption" aria-live="polite">To us, a mountain ridge is also a line of numbers.</p>
+          <button class="motion-toggle play-here" type="button" data-play="Play the animations" data-pause="Pause the animations">Play the animations</button>
+          <div class="choices" role="group" aria-label="Try a method on the ridge">
+            <button type="button" data-method="peaks" aria-pressed="true">Find the peaks</button>
+            <button type="button" data-method="smooth" aria-pressed="false">Smooth it out</button>
+            <button type="button" data-method="unusual" aria-pressed="false">Spot what’s odd</button>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="math-console" aria-label="Illustration of an inspectable mathematical execution record">
-          <div class="console-head">
-            <span><i></i> Verified execution slice</span>
-            <small>DATA SYSTEM</small>
+    <section class="deep" id="data-system" aria-labelledby="data-title">
+      <div class="wrap">
+        <div class="split">
+        <div class="intro">
+          <h2 id="data-title">The mathematics goes to your data.</h2>
+          <p class="lead">The Qalculus Data System is a workbench for data analysis. You connect the steps on a canvas: read the data, prepare it, calculate, then write the results or make a report. The work runs on Apache Spark inside your own environment.</p>
+          <p>If you work with data, you may know most of this as ETL: extract, transform, load. We put tested mathematics in the middle of it.</p>
+        </div>
+        <figure class="cloud" id="cloud">
+          <svg viewBox="0 0 400 260" aria-hidden="true"></svg>
+          <figcaption><output aria-live="off">Mahalanobis distance</output> How far a point sits from the rest, given the shape they make.</figcaption>
+        </figure>
+        </div>
+
+        <div class="pipeline" id="pipeline">
+          <div class="inside">
+            <span class="where">Inside your environment</span>
+            <div class="station">
+              <div class="scene sheets" aria-hidden="true"><span>CSV</span><span>PQ</span><span>SQL</span></div>
+              <span class="port"></span>
+              <h3>Read</h3>
+              <p>CSV files, Parquet files or PostgreSQL tables.</p>
+            </div>
+            <div class="station">
+              <div class="scene" aria-hidden="true"><code>interest =<br>balance × rate</code></div>
+              <span class="port"></span>
+              <h3>Prepare</h3>
+              <p>Write formulas, filter rows and join tables.</p>
+            </div>
+            <div class="station">
+              <div class="scene totals" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="port"></span>
+              <h3>Calculate</h3>
+              <p>Totals by group, or one of fifteen methods.</p>
+            </div>
+            <div class="station">
+              <div class="scene table" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="port"></span>
+              <h3>Write</h3>
+              <p>Results go into a PostgreSQL table. Rerun it without repeating rows.</p>
+            </div>
           </div>
-
-          <div class="math-field" aria-hidden="true">
-            <div class="field-grid"></div>
-            <div class="field-ellipse ellipse-one"><span class="ellipse-runner"></span></div>
-            <div class="field-ellipse ellipse-two"></div>
-            <div class="field-vector"></div>
-            <span class="point point-a"></span>
-            <span class="point point-b"></span>
-            <span class="point point-c"></span>
-            <p class="formula">d²<sub>M</sub>(x) = (x − μ)<sup>T</sup>Σ<sup>−1</sup>(x − μ)</p>
-            <p class="formula-note">distance under covariance geometry</p>
+          <div class="report">
+            <span class="port"></span>
+            <h3>Your report <span data-field="state">Finished</span></h3>
+            <dl>
+              <div><dt>Loans read</dt><dd data-field="read">8</dd></div>
+              <div><dt>Left out, no rate</dt><dd data-field="missing">2</dd></div>
+              <div><dt>Interest, north</dt><dd data-field="north">1,351.00</dd></div>
+              <div><dt>Interest, hills</dt><dd data-field="hills">1,367.00</dd></div>
+              <div><dt>Interest, south</dt><dd data-field="south">862.50</dd></div>
+            </dl>
+            <p>Formula: balance × yearly rate. Assumes simple interest for one year.</p>
           </div>
+        </div>
+        <p class="pipeline-note">Eight made-up loans, calculated here in your browser to show the idea.</p>
+      </div>
+    </section>
 
-          <dl class="console-record">
-            <div><dt>Method</dt><dd>Mahalanobis analysis</dd></div>
-            <div><dt>Runtime</dt><dd>Distributed Spark</dd></div>
-            <div><dt>Boundary</dt><dd>Customer-controlled</dd></div>
-            <div><dt>Output</dt><dd>Result + provenance</dd></div>
+    <section aria-labelledby="questions-title">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="questions-title">Start with a question.</h2>
+          <p class="lead">Fifteen methods work in the system today. These are the kinds of questions they help with.</p>
+        </div>
+
+        <div class="questions">
+          <div>
+            <svg viewBox="0 0 96 48" aria-hidden="true"><path class="sketch" pathLength="1" d="M14 30c0-10 12-17 28-17s26 6 26 15-12 15-28 15S14 39 14 30Z"/><path d="M30 27h.1M40 33h.1M45 24h.1M54 30h.1M37 21h.1M27 34h.1"/><circle class="dot" cx="84" cy="10" r="5"/></svg>
+            <h3>Is something out of the ordinary?</h3>
+            <p>Mahalanobis distance, Hotelling T², CUSUM change detection and the KS drift test.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 96 48" aria-hidden="true"><path class="sketch" pathLength="1" d="M4 40C20 38 26 28 38 28s16 4 26-6 14-12 28-14"/><circle class="dot" cx="92" cy="8" r="4"/></svg>
+            <h3>Where are things heading?</h3>
+            <p>Rolling statistics, Kalman filtering, peak detection, and window statistics for files that keep arriving.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 96 48" aria-hidden="true"><path class="sketch" pathLength="1" d="M4 24c5-22 10-22 15 0s10 22 15 0 10-22 15 0 10 22 15 0 10-22 15 0 9 18 13 6"/></svg>
+            <h3>Is there a rhythm in it?</h3>
+            <p>Fourier transform, Welch power spectrum and wavelets.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 96 48" aria-hidden="true"><path class="sketch" pathLength="1" d="M4 34c14 0 16-20 30-20s16 14 28 14 16-16 30-16"/><path class="sketch" pathLength="1" d="M4 44c14 0 16-20 30-20s16 14 28 14 16-16 30-16"/></svg>
+            <h3>What moves together?</h3>
+            <p>Pearson correlation, rolling covariance, and a graph of how your features relate.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 96 48" aria-hidden="true"><path class="sketch" pathLength="1" d="M4 43c18 0 20-35 36-35s18 27 32 32c6 2 12 3 20 3"/><circle class="dot" cx="80" cy="34" r="4"/></svg>
+            <h3>How bad could a bad day be?</h3>
+            <p>Conditional value at risk, the average of the worst losses.</p>
+          </div>
+        </div>
+        <p class="after">Before any of that, you can tidy the data: write formulas, join two tables and add up totals by group. Results can go into a report or back into PostgreSQL. <a href="documents/platform-brief.html">Read how it works</a></p>
+      </div>
+    </section>
+
+    <section class="tested" aria-labelledby="tested-title">
+      <div class="wrap">
+        <div class="copy">
+          <p class="big" data-count="26124552">26,124,552</p>
+          <h2 id="tested-title">real loan records, checked against a separate calculation.</h2>
+          <p>In December 2026 we gave the system a year of public US home loan data. It joined the loans with their lenders and worked out totals for every lender, state and loan type. Then we did the same sums another way, with code that shares nothing with ours. Every value matched.</p>
+          <p>That was one laptop, though. We haven’t yet tested a full cluster or many people working at once, and the system is still in development.</p>
+        </div>
+        <div class="record">
+          <h3>What we found</h3>
+          <dl>
+            <div><dt>Result values compared</dt><dd>45,292</dd></div>
+            <div><dt>Differences</dt><dd>0</dd></div>
+            <div><dt>Time, start to finish</dt><dd>4 min 24 s</dd></div>
+            <div><dt>Interest rates missing or not usable</dt><dd>8,081,636</dd></div>
           </dl>
-          <p class="illustration-label">System illustration · not a production screenshot</p>
-        </div>
-      </div>
-
-      <div class="proof-rail">
-        <div class="page-shell proof-grid">
-          <article><span>Verified path</span><strong>Signed Spark batch execution</strong></article>
-          <article><span>Current analytical scope</span><strong>Mahalanobis workflow</strong></article>
-          <article><span>Execution boundary</span><strong>Customer-controlled</strong></article>
-          <article><span>AI System</span><strong>Research &amp; architecture design</strong></article>
+          <p>The system counted the unusable rates and said so. Data: <a href="https://ffiec.cfpb.gov/data-publication/snapshot-national-loan-level-dataset/2021" target="_blank" rel="noreferrer">HMDA 2021</a>, published by the FFIEC and CFPB.</p>
         </div>
       </div>
     </section>
 
-    <section class="data-section section-space" id="data-system" aria-labelledby="data-title">
-      <div class="page-shell">
-        <div class="section-heading">
-          <div>
-            <p class="system-label">Qalculus Data System</p>
-            <p class="status-line"><i></i> Verified foundation. Development platform.</p>
-          </div>
-          <div>
-            <h2 id="data-title">Run useful mathematics near the data you already govern.</h2>
-            <p>Define a workflow, run approved mathematics close to the data, and review the result with its method and runtime details.</p>
-          </div>
+    <section id="ai" aria-labelledby="ai-title">
+      <div class="wrap split">
+        <div class="intro">
+          <h2 id="ai-title">An AI that has to show its working.</h2>
+          <p class="lead">Language models can sound sure and still get the maths wrong. We’re building a problem solver where the model’s answer isn’t the last word. The model solves the problem, then a separate algebra program checks the answer and the equations it can work out again.</p>
+          <p>We’re also researching AI agents with different jobs. One looks for a proof, another checks each step, and a third validates the whole argument. For now, a proof is only a draft until a person has read it.</p>
+          <p>The solver works in early tests with a small model. The team of agents is research. <a href="documents/ai-systems-note.html">Read what we’ve learned so far</a></p>
         </div>
-
-        <div class="data-workbench">
-          <div class="workbench-flow" aria-label="Qalculus Data System execution flow">
-            <article>
-              <span>01</span>
-              <div class="flow-symbol">⌁</div>
-              <h3>Define</h3>
-              <p>Reference governed data and compose a typed mathematical workflow.</p>
-            </article>
-            <i aria-hidden="true">→</i>
-            <article class="flow-accent">
-              <span>02</span>
-              <div class="flow-symbol">∑</div>
-              <h3>Execute</h3>
-              <p>Verify the signed bundle and run qualified kernels on Spark.</p>
-            </article>
-            <i aria-hidden="true">→</i>
-            <article>
-              <span>03</span>
-              <div class="flow-symbol">✓</div>
-              <h3>Inspect</h3>
-              <p>Review the result, method, parameters, provenance, and execution identity.</p>
-            </article>
-          </div>
-
-          <div class="scope-panel">
-            <p class="panel-label">Current evidence boundary</p>
-            <h3>One path is verified. The wider platform is still being built.</h3>
-            <p>The distributed Mahalanobis batch path has runtime evidence. Other kernels and production operations remain in development.</p>
-            <ul>
-              <li><span>Verified</span> Signed batch execution</li>
-              <li><span>Verified</span> Spark application identity</li>
-              <li><span>In development</span> Broader kernel qualification</li>
-              <li><span>In development</span> Production operations</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="feature-row">
-          <article><span>01</span><h3>Customer-controlled</h3><p>Designed so governed data can stay inside the customer’s execution environment.</p></article>
-          <article><span>02</span><h3>Clear workflows</h3><p>Inputs, kernels, parameters, and dependencies are recorded as one analytical workflow.</p></article>
-          <article><span>03</span><h3>Results with context</h3><p>Results include method and runtime details instead of appearing as unexplained dashboard numbers.</p></article>
-        </div>
-
-        <div class="section-links">
-          <a href="documents/platform-brief.html">Read the Data System brief <span>↗</span></a>
-          <a href="documents/workflow-whitepaper.html">Open the workflow white paper <span>↗</span></a>
+        <div class="agents" id="agents">
+          <h3>Claim: two odd numbers always add up to an even number.</h3>
+          <div class="roles" aria-hidden="true"><span data-agent="finder">Finder</span><span data-agent="checker">Checker</span><span data-agent="validator">Validator</span><span data-agent="person">You</span></div>
+          <ol>
+            <li data-agent="finder"><b>Finder</b><span>Call the numbers 2a + 1 and 2b + 1.</span></li>
+            <li class="mistake" data-agent="finder"><b>Finder</b><p><span>Their sum is 2a + 2b + 1.</span></p></li>
+            <li data-agent="checker"><b>Checker</b><span>That step is wrong. 1 + 1 is 2, not 1.</span></li>
+            <li data-agent="finder"><b>Finder</b><span>Then the sum is 2a + 2b + 2 = 2(a + b + 1).</span></li>
+            <li data-agent="validator"><b>Validator</b><span>Every step follows, and twice a whole number is even.</span></li>
+            <li data-agent="person"><b>You</b><span>Read it and decide.</span></li>
+          </ol>
+          <small>An illustration of the idea, not a recording.</small>
         </div>
       </div>
     </section>
 
-    <section class="ai-section section-space" id="ai-system" aria-labelledby="ai-title">
-      <div class="ai-orbit orbit-one" aria-hidden="true"></div>
-      <div class="ai-orbit orbit-two" aria-hidden="true"></div>
+    <section class="deep quantum" id="quantum" aria-labelledby="quantum-title">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="quantum-title">The quantum playground.</h2>
+          <p class="lead">Some things we study simply because we want to understand them. We run small quantum experiments on free simulators, and check each one against an answer that is already known.</p>
+        </div>
 
-      <div class="page-shell ai-layout">
-        <div class="ai-copy">
-          <p class="system-label system-label-light">Qalculus AI System</p>
-          <p class="status-line status-research"><i></i> Research &amp; architecture design</p>
-          <h2 id="ai-title">We are researching better ways for AI systems to remember.</h2>
-          <p>This work asks how useful inference state could be selected, stored, checked, and restored with clear compatibility and quality limits.</p>
-          <ul class="ai-list">
-            <li><span>01</span>Useful state selection</li>
-            <li><span>02</span>Compression with measured quality loss</li>
-            <li><span>03</span>Model and runtime compatibility</li>
-            <li><span>04</span>Privacy, lifecycle, and deletion controls</li>
+        <div id="slits">
+          <div class="bench" aria-hidden="true"><canvas class="wave"></canvas><canvas class="hits"></canvas></div>
+          <div class="under">
+            <p>Particles arrive one at a time, and stripes appear.</p>
+            <div class="choices"><button class="go" type="button">Cover one slit</button></div>
+          </div>
+        </div>
+        <p class="after">This is the double-slit experiment. Each particle lands in one spot, like a tiny ball. But where it is likely to land is decided by a wave that goes through both openings. Your browser is working it out as you watch.</p>
+
+        <div class="figures">
+          <div class="figure" id="grover">
+            <h3>Finding one thing among many</h3>
+            <div class="bars" aria-hidden="true"></div>
+            <p aria-live="polite">Grover’s search raises the chance of finding the right item, round by round.</p>
+            <div class="choices">
+              <button class="go" type="button">Run a round</button>
+              <button type="button">Start again</button>
+            </div>
+          </div>
+          <div class="figure" id="swap">
+            <h3>Two values that trade places</h3>
+            <svg viewBox="0 0 300 220" aria-hidden="true"></svg>
+            <p>Go once around an exceptional point, and two energies swap.</p>
+          </div>
+        </div>
+
+        <p class="after">Those two come from our own experiments. We also look at geometry in molecules, at qubits that lose energy, and at better ways to train a quantum circuit. This is research and learning. It isn’t part of the Data System. <a href="documents/quantum-playground.html">Read about the five experiments</a></p>
+      </div>
+    </section>
+
+    <section class="platform" id="research" aria-labelledby="platform-title">
+      <div class="wrap split">
+        <div class="intro">
+          <h2 id="platform-title">What we want to build next.</h2>
+          <p class="lead">We’re planning one research platform where mathematics, AI, distributed data and quantum computing can work on the same question. It doesn’t exist yet. These are the pieces we already have.</p>
+          <ul class="parts">
+            <li><strong>Mathematics:</strong> fifteen methods, each with its assumptions written down.</li>
+            <li><strong>Distributed data:</strong> a workbench that runs on Spark, next to the data.</li>
+            <li><strong>AI:</strong> a problem solver whose answers get checked.</li>
+            <li><strong>Quantum:</strong> five small experiments with known answers.</li>
           </ul>
-          <a class="text-link text-link-light" href="documents/ai-systems-note.html">Read the AI System research note <span>↗</span></a>
         </div>
-
-        <div class="state-machine" aria-label="Illustration of the proposed AI state lifecycle">
-          <div class="state-machine-head">
-            <span>REUSABLE INFERENCE STATE</span>
-            <small>RESEARCH MODEL</small>
-          </div>
-          <div class="state-track">
-            <article><span>01</span><strong>Capture</strong><small>candidate state</small></article>
-            <i>→</i>
-            <article><span>02</span><strong>Select</strong><small>utility gate</small></article>
-            <i>→</i>
-            <article class="state-gate"><span>03</span><strong>Govern</strong><small>compatibility</small></article>
-            <i>→</i>
-            <article><span>04</span><strong>Restore</strong><small>or abstain</small></article>
-          </div>
-          <div class="state-matrix" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <div class="research-boundary">
-            <strong>Research boundary</strong>
-            <p>This is research and architecture work. It is not a production database or a claim of universal portability.</p>
-          </div>
-        </div>
+        <div id="platform" aria-hidden="true"><svg viewBox="0 -14 520 374"></svg></div>
       </div>
     </section>
 
-    <section class="whitepaper-section section-space" id="white-paper" aria-labelledby="whitepaper-title">
-      <div class="page-shell">
-        <div class="whitepaper-heading">
-          <div>
-            <p class="system-label">White Paper</p>
-            <h2 id="whitepaper-title">Documentation for both sides of Qalculus.</h2>
-          </div>
-          <p>Read what the Data System can demonstrate today, what the AI System is researching, and what still needs work.</p>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap split">
+        <div class="intro">
+          <h2 id="about-title">Hello from Nepal.</h2>
+          <p class="lead">We like understanding how things work. That curiosity is what brought us to data systems, computational mathematics, AI and quantum physics.</p>
+          <p>We’re still early. We share what we’ve tested and what we haven’t, and we’re always glad to meet people interested in the same questions.</p>
         </div>
-
-        <div class="whitepaper-grid">
-          <article class="whitepaper-card whitepaper-data">
-            <div class="paper-system-visual" aria-hidden="true">
-              <span class="paper-orbit paper-orbit-one"></span>
-              <span class="paper-orbit paper-orbit-two"></span>
-              <strong>Q<sub>D</sub></strong>
-              <small>d²<sub>M</sub>(x)</small>
-            </div>
-            <div class="paper-system-copy">
-              <span>Qalculus Data System</span>
-              <h3>Product, workflow, and present evidence.</h3>
-              <p>Architecture, customer-controlled execution, the verified Spark slice, analytical workflow, and explicit development boundaries.</p>
-              <div class="paper-links">
-                <a href="documents/platform-brief.html">Technical brief <b>↗</b></a>
-                <a href="documents/workflow-whitepaper.html">Workflow white paper <b>↗</b></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="whitepaper-card whitepaper-ai">
-            <div class="paper-system-visual" aria-hidden="true">
-              <span class="paper-state state-one"></span>
-              <span class="paper-state state-two"></span>
-              <span class="paper-state state-three"></span>
-              <strong>Q<sub>A</sub></strong>
-              <small>state → gate → restore</small>
-            </div>
-            <div class="paper-system-copy">
-              <span>Qalculus AI System</span>
-              <h3>Research framing and validation path.</h3>
-              <p>The durable-memory problem, proposed state lifecycle, compatibility and quality gates, privacy boundaries, and deliberate non-claims.</p>
-              <div class="paper-links">
-                <a href="documents/ai-systems-note.html">AI System research note <b>↗</b></a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <a class="security-strip" href="documents/security.html">
-          <span>Shared foundation</span>
-          <strong>Security, deployment boundary, and responsible disclosure</strong>
-          <b>Open security note ↗</b>
-        </a>
+        <ul class="notes" aria-label="Things to read">
+          <li><a href="documents/platform-brief.html">How the Data System works</a><p>The design, the methods, and what we’ve tested.</p></li>
+          <li><a href="documents/workflow-whitepaper.html">From a question to a result</a><p>A walk through one analysis, step by step.</p></li>
+          <li><a href="documents/ai-systems-note.html">An AI that checks its working</a><p>How the solver works, and an honest first result.</p></li>
+          <li><a href="documents/quantum-playground.html">The quantum playground</a><p>Five small experiments and what they showed.</p></li>
+          <li><a href="documents/security.html">Security</a><p>How this site works and how to report a problem.</p></li>
+        </ul>
       </div>
     </section>
 
-    <section class="rd-section section-space" id="research" aria-labelledby="research-title">
-      <div class="page-shell rd-layout">
-        <div class="rd-intro">
-          <p class="system-label">Research &amp; Development</p>
-          <h2 id="research-title">Research that stays connected to engineering.</h2>
-          <p>We study mathematical and computational questions that may improve Qalculus over time. Unfinished work stays clearly labelled as research.</p>
-          <div class="rd-equation" aria-hidden="true">
-            <span>structure</span><i>+</i><span>evidence</span><i>+</i><span>engineering</span>
-          </div>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap split">
+        <div class="intro">
+          <h2 id="contact-title">Tell us what you’re working on.</h2>
+          <p class="lead">Maybe you have data that’s hard to make sense of, or a question you’d like to think through with someone. Write to us.</p>
+          <p><a class="email" href="mailto:paudelg09@gmail.com">paudelg09@gmail.com</a></p>
+          <p><a href="https://np.linkedin.com/in/gyanendra-paudel-824b59177" target="_blank" rel="noreferrer">LinkedIn</a> and <a href="https://github.com/gpaudel10/qalculus" target="_blank" rel="noreferrer">GitHub</a></p>
         </div>
-
-        <div class="rd-domains">
-          <article>
-            <div class="rd-visual rd-applied" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
-            <h3>Applied Research</h3>
-            <p>Mathematical and computational methods for data-intensive systems, numerical workflows, trustworthy engineering, distributed computation, and emerging AI infrastructure.</p>
-            <small>Mathematics translated into systems</small>
-          </article>
-          <article>
-            <div class="rd-visual rd-theoretical" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <h3>Theoretical Research</h3>
-            <p>Work across pure and computational mathematics, probability, geometry, optimisation, and structures that may inform future computer and AI systems.</p>
-            <small>Questions that need time and care</small>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="about-section section-space" id="about-us" aria-labelledby="about-title">
-      <div class="page-shell about-layout">
-        <div class="company-portrait" aria-hidden="true">
-          <div class="portrait-grid"></div>
-          <div class="portrait-ring ring-a"></div>
-          <div class="portrait-ring ring-b"></div>
-          <span>Q</span>
-          <small>Product × Research · Nepal</small>
-        </div>
-
-        <div class="about-copy">
-          <p class="system-label">About Us</p>
-          <h2 id="about-title">A product and research initiative from Nepal.</h2>
-          <p class="about-lead"><strong>Qalculus Labs</strong> brings together engineering, data systems, computational mathematics, and AI infrastructure.</p>
-          <p>We want to turn careful mathematical thinking into useful systems that people can inspect, understand, and improve.</p>
-          <p>We build patiently. We show what works, label what is still in development, and give research the time it needs.</p>
-
-          <div class="vision-grid">
-            <article><strong>Mathematical rigor</strong><small>Assumptions and evidence remain visible.</small></article>
-            <article><strong>Engineering reality</strong><small>Research must survive real system constraints.</small></article>
-            <article><strong>Patient research</strong><small>Build from Nepal and work on useful problems.</small></article>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="contact-field" aria-hidden="true"></div>
-      <div class="page-shell contact-layout">
-        <div class="contact-inner">
-          <p class="system-label system-label-light">Get in Touch</p>
-          <h2 id="contact-title">Have a question? <em>Let’s talk.</em></h2>
-          <p>Write to us about the Data System, research, or a possible collaboration.</p>
-          <div class="contact-details">
-            <a href="mailto:paudelg09@gmail.com">paudelg09@gmail.com</a>
-            <span>Nepal</span>
-          </div>
-        </div>
-
-        <form class="contact-form" id="contact-form" action="mailto:paudelg09@gmail.com" method="post" enctype="text/plain">
-          <div class="form-row">
-            <label>
-              <span>Your Name *</span>
-              <input type="text" name="name" autocomplete="name" required>
-            </label>
-            <label>
-              <span>Your Email *</span>
-              <input type="email" name="email" autocomplete="email" required>
-            </label>
-          </div>
-          <label>
-            <span>Organisation</span>
-            <input type="text" name="organisation" autocomplete="organization">
+        <form id="contact-form" action="mailto:paudelg09@gmail.com" method="post" enctype="text/plain">
+          <label>Your name
+            <input type="text" id="contact-name" name="name" autocomplete="name" required>
           </label>
-          <label>
-            <span>What would you like to discuss? *</span>
-            <select name="topic" required>
-              <option value="">Choose a topic</option>
-              <option>Qalculus Data System</option>
-              <option>Research collaboration</option>
-              <option>Technical documents</option>
+          <label>What is it about?
+            <select id="contact-topic" name="topic" required>
+              <option>Data System</option>
+              <option>AI research</option>
+              <option>Quantum playground</option>
+              <option>Working together</option>
               <option>Something else</option>
             </select>
           </label>
-          <label>
-            <span>Your Message *</span>
-            <textarea name="message" rows="5" required></textarea>
+          <label>Message
+            <textarea id="contact-message" name="message" rows="5" required></textarea>
           </label>
-          <button class="button button-primary" type="submit">Write to Us <span aria-hidden="true">→</span></button>
-          <small>This opens your email app. Nothing is sent by the website.</small>
+          <button class="button" type="submit">Write the email</button>
+          <small>This opens a draft in your email app. Nothing is sent until you send it.</small>
         </form>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="page-shell footer-shell">
-      <div class="footer-grid">
-        <div class="footer-intro">
-          <a class="brand footer-brand" href="#top" aria-label="Back to top">
-            <span class="brand-mark"><img src="assets/images/logo.svg" alt=""></span>
-            <span class="brand-name">Qalculus <strong>Labs</strong></span>
-          </a>
-          <p>Building practical mathematical systems for governed data, with applied research developed from Nepal.</p>
-        </div>
-
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <div class="footer-column">
-            <h3>Systems</h3>
-            <a href="#data-system">Data System</a>
-            <a href="#ai-system">AI System Research</a>
-            <a href="#research">Applied R&amp;D</a>
-          </div>
-          <div class="footer-column">
-            <h3>Pages</h3>
-            <a href="#top">Home</a>
-            <a href="#about-us">About Us</a>
-            <a href="#white-paper">White Paper</a>
-            <a href="#contact">Contact</a>
-          </div>
-          <div class="footer-column">
-            <h3>Company</h3>
-            <a href="documents/platform-brief.html">Platform Brief</a>
-            <a href="documents/security.html">Security</a>
-            <a href="documents/privacy.html">Privacy Policy</a>
-            <a href="documents/terms.html">Terms of Use</a>
-            <a href="documents/cookies.html">Cookie Notice</a>
-          </div>
-          <div class="footer-column">
-            <h3>Connect</h3>
-            <a href="mailto:paudelg09@gmail.com">paudelg09@gmail.com</a>
-            <a href="https://np.linkedin.com/in/gyanendra-paudel-824b59177" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://github.com/gpaudel10/qalculus" target="_blank" rel="noreferrer">GitHub Repository</a>
-            <a href="https://qalculus.info/" target="_blank" rel="noreferrer">qalculus.info</a>
-          </div>
-        </nav>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 Qalculus Labs. All rights reserved.</p>
-        <nav aria-label="Legal navigation">
+    <div class="ridge"></div>
+    <div class="footer-body">
+      <div class="wrap">
+        <p>© 2026 Qalculus Labs, Nepal</p>
+        <nav aria-label="Policies">
           <a href="documents/privacy.html">Privacy</a>
           <a href="documents/terms.html">Terms</a>
           <a href="documents/cookies.html">Cookies</a>
+          <a href="documents/security.html">Security</a>
         </nav>
       </div>
     </div>
   </footer>
-  <script src="assets/js/site.js?v=20260629-3"></script>
+  <script src="assets/js/site.js?v=20261226-3"></script>
+  <script src="assets/js/stage.js?v=20261226-3"></script>
+  <script src="assets/js/ridge.js?v=20261226-3"></script>
+  <script src="assets/js/pipeline.js?v=20261226-4"></script>
+  <script src="assets/js/waves.js?v=20261226-3"></script>
+  <script src="assets/js/motion.js?v=20261226-3"></script>
 </body>
 </html>

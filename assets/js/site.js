@@ -7,13 +7,10 @@ const updateThemeToggle = () => {
   }
 
   const isDark = document.documentElement.dataset.theme === "dark";
-  const label = themeToggle.querySelector(".theme-toggle-label");
-  const icon = themeToggle.querySelector(".theme-toggle-icon");
 
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
-  label.textContent = isDark ? "Light" : "Dark";
-  icon.textContent = isDark ? "☀" : "◐";
+  themeToggle.textContent = isDark ? "Light" : "Dark";
 };
 
 if (themeToggle) {
@@ -48,14 +45,10 @@ if (contactForm) {
 
     const fields = new FormData(contactForm);
     const name = String(fields.get("name") || "").trim();
-    const email = String(fields.get("email") || "").trim();
-    const organisation = String(fields.get("organisation") || "").trim();
     const topic = String(fields.get("topic") || "General inquiry").trim();
     const message = String(fields.get("message") || "").trim();
     const body = [
       `Name: ${name}`,
-      `Email: ${email}`,
-      `Organisation: ${organisation || "Not provided"}`,
       `Topic: ${topic}`,
       "",
       message,

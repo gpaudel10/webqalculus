@@ -4,112 +4,75 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A public white paper explaining the intended Qalculus Data Systems product workflow and evidence model.">
-  <title>Product and workflow white paper — Qalculus Labs</title>
+  <title>Product and workflow white paper | Qalculus Labs</title>
   <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/css/main.css?v=20260629-3">
+  <script src="../assets/js/theme-init.js?v=20261226-3"></script>
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261226-3">
 </head>
 <body class="document-page">
   <header class="document-header">
-    <a class="brand" href="../index.html" aria-label="Qalculus Labs home"><span class="brand-mark"><img src="../assets/images/logo.svg" alt=""></span><span class="brand-name">Qalculus <strong>Labs</strong></span></a>
-    <a class="document-back" href="../index.html#white-paper">← Public documents</a>
+    <a class="brand" href="../index.html"><img src="../assets/images/logo.svg" alt="">Qalculus Labs</a>
+    <a href="../index.html">Back to the website</a>
   </header>
 
   <main class="brief">
     <header class="brief-title">
-      <p class="paper-label">PUBLIC WHITE PAPER 01 · 27 JUNE 2026</p>
-      <h1>From a data question<br>to <em>inspectable evidence</em></h1>
-      <p>A client-facing view of the Qalculus Data Systems workflow. It explains the product experience and trust boundary without publishing proprietary implementation detail.</p>
+      <p class="paper-label">White paper, updated December 2026</p>
+      <h1>From a question to a result</h1>
+      <p>A walk through one analysis in the Qalculus Data System, using a test we ran on public home loan data.</p>
     </header>
-
-    <aside class="brief-summary" aria-label="Document summary">
-      <div><span>Reading time</span><strong>Approximately 7 minutes</strong></div>
-      <div><span>Product</span><strong>Qalculus Data Systems</strong></div>
-      <div><span>Document type</span><strong>Public workflow overview, not a specification</strong></div>
-    </aside>
 
     <article class="brief-content">
       <section>
-        <p class="brief-index">01</p>
-        <div>
-          <h2>The client question</h2>
-          <p>A technical team usually arrives with a concrete question: which observations are structurally unusual, whether a method remains numerically stable, or how an analytical result was produced across a distributed dataset.</p>
-          <p>The product is intended to turn that question into an explicit workflow rather than a chain of hidden notebook cells, copied scripts, and undocumented thresholds.</p>
-        </div>
+        <h2>The question</h2>
+        <p>How many home loans did each lender report, and how much interest would the loans they made bring in over one year?</p>
+        <p>It sounds simple. But the loans are in one file and the lenders in another, there are 26 million rows, and some of the interest rates are not numbers. This is usually where an analysis turns into a pile of scripts.</p>
       </section>
 
       <section>
-        <p class="brief-index">02</p>
-        <div>
-          <h2>The four-stage workflow</h2>
-          <ol class="paper-timeline">
-            <li><span>01</span><div><h3>Connect</h3><p>Register a governed source and its access policy. The source remains subject to the client’s infrastructure and data controls.</p></div></li>
-            <li><span>02</span><div><h3>Compose</h3><p>Select an approved mathematical operation, map its inputs, and state parameters explicitly. Validation happens before execution.</p></div></li>
-            <li><span>03</span><div><h3>Execute</h3><p>Send a bounded execution bundle to the approved compute environment. The execution plane performs the distributed work.</p></div></li>
-            <li><span>04</span><div><h3>Inspect</h3><p>Review the outcome together with method identity, parameters, diagnostics, and runtime provenance relevant to that operation.</p></div></li>
-          </ol>
-        </div>
+        <h2>Connect the data</h2>
+        <p>The workflow starts with two sources, the loan file and the lender file. They stay where they are. You tell the system where to find them, and Spark reads them there.</p>
       </section>
 
       <section>
-        <p class="brief-index">03</p>
-        <div>
-          <h2>What the interface should make visible</h2>
-          <div class="interface-frame" role="img" aria-label="Conceptual product interface showing a workflow canvas, mathematical operation settings, and an evidence panel">
-            <div class="interface-bar"><span></span><span></span><span></span><b>QALCULUS / WORKFLOW REVIEW</b></div>
-            <div class="interface-body">
-              <div class="interface-canvas">
-                <div class="ui-node"><small>SOURCE</small><strong>Governed dataset</strong></div>
-                <i>→</i>
-                <div class="ui-node ui-node-accent"><small>KERNEL</small><strong>Mathematical operation</strong></div>
-                <i>→</i>
-                <div class="ui-node"><small>RESULT</small><strong>Review output</strong></div>
-              </div>
-              <div class="interface-panel"><small>EVIDENCE</small><span></span><span></span><span></span><b>Runtime identity attached</b></div>
-            </div>
-          </div>
-          <p class="paper-caption">Conceptual product view. It communicates the intended interaction model and is not a promise that every pictured control is production-ready.</p>
-        </div>
+        <h2>Prepare it</h2>
+        <p>In the rate column, 7,720,294 rows say “NA” and 361,342 say “Exempt”. A formula turns the column into exact decimals and leaves those rows empty. The system counts them, so they do not disappear without anyone noticing.</p>
+        <p>A second formula works out one year of simple interest. This was a test calculation, not what any borrower paid. Then a join adds the lender to each loan. If a lender were listed twice, the job would stop, because the totals would come out too high.</p>
       </section>
 
       <section>
-        <p class="brief-index">04</p>
-        <div>
-          <h2>Result and evidence are different objects</h2>
-          <div class="paper-columns paper-columns-two">
-            <div><b>The result</b><p>The numerical or categorical outcome requested by the workflow: values, counts, distances, flags, or another kernel-specific output.</p></div>
-            <div><b>The evidence</b><p>The context needed to inspect how that result was produced: method version, parameters, diagnostics, execution identity, and bounded provenance.</p></div>
-          </div>
-          <p>Evidence does not make a result automatically correct. It makes the path to that result more visible, reproducible, and reviewable by qualified people.</p>
-        </div>
+        <h2>Choose the calculation</h2>
+        <p>Here it is a set of totals for each lender: counts, sums, the average, the highest rate and the largest loan. For another question it could be one of the <a href="platform-brief.html">fifteen methods</a>, such as finding unusual rows or a change over time.</p>
+        <p>The system checks the whole workflow before it starts. In our first try we named a column “records”, which is a reserved name. The job was refused with a message that said why.</p>
       </section>
 
       <section>
-        <p class="brief-index">05</p>
-        <div>
-          <h2>Trust boundary</h2>
-          <p>Qalculus Labs does not claim that every deployment can guarantee zero data movement. Connectors, logs, failure paths, result policies, and operating environments all affect the boundary.</p>
-          <p>The engineering objective is narrower and testable: for a supported workflow, execute raw-record computation inside an approved environment and return only the bounded outputs and evidence the policy permits.</p>
-        </div>
+        <h2>Run it</h2>
+        <p>The workflow is signed, sent to the agent inside the environment, and run on Spark. You can follow the job, cancel it, or run it again. If it fails, it says why.</p>
+        <p>On one laptop the full run took 4 minutes and 24 seconds.</p>
       </section>
 
       <section>
-        <p class="brief-index">06</p>
-        <div>
-          <h2>Path to a serious pilot</h2>
-          <ul class="brief-list">
-            <li>Choose one high-value mathematical workflow with a measurable operational baseline.</li>
-            <li>Define the client’s data, security, performance, and evidence requirements before integration.</li>
-            <li>Run against synthetic or safely de-identified data first.</li>
-            <li>Compare accuracy, reproducibility, cost, and review time against the existing process.</li>
-            <li>Advance only after security and operational acceptance criteria are met.</li>
-          </ul>
-        </div>
+        <h2>Read the result, and how it was made</h2>
+        <p>The totals went into a PostgreSQL table with one row for each of the 4,333 lenders. Next to them is the record of the run: the settings, the row counts, and the 8,081,636 empty rates.</p>
+        <p>The record is what makes the result useful to someone else. They can see what was done and question it.</p>
+        <p>It also leaves work for people. The highest rate in the source data is 4,875 percent, which is hard to believe. The system did not remove it or warn about it, so it is in the averages. Someone who knows the data has to decide what to do with it.</p>
+      </section>
+
+      <section>
+        <h2>Trying it on your own question</h2>
+        <p>If you have something in mind, this is how we would like to start:</p>
+        <ul>
+          <li>Pick one question that matters, and agree how we will know the answer is right.</li>
+          <li>Agree what the data is, where it must stay, and who may see the results.</li>
+          <li>Begin with made-up or safely anonymised data.</li>
+          <li>Compare the result with the way you do it now.</li>
+        </ul>
       </section>
     </article>
 
     <footer class="brief-footer">
-      <div><span>Conversation</span><p>Have a workflow that needs a more rigorous mathematical layer?</p></div>
-      <a href="mailto:paudelg09@gmail.com?subject=Qalculus%20Data%20Systems%20workflow">Contact Us ↗</a>
+      <p>Have a question like this? <a href="mailto:paudelg09@gmail.com?subject=Qalculus%20Data%20System">Write to us</a>.</p>
     </footer>
   </main>
 </body>

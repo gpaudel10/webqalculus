@@ -1,8 +1,10 @@
 # Qalculus Labs website
 
-This repository contains the public website for [Qalculus Labs](https://qalculus.info/). It is a small static site built with HTML, CSS, and a short JavaScript file for the contact form.
+This repository contains the public website for [Qalculus Labs](https://qalculus.info/). It is a small static site built with HTML, CSS, and a few short JavaScript files.
 
-The public site presents the current Data System evidence, AI System research, technical documents, and the boundaries between verified work, development, and research.
+The public site presents the current Data System evidence, AI and quantum research, technical documents, and the boundaries between verified work, development, and research.
+
+The site uses plain language and few boxes. The homepage opens with a mountain ridge that is also a made-up series of numbers: `assets/js/ridge.js` draws it and runs a simple peak finder, a rolling average and an outlier check on it. Schibsted Grotesk (headings) and Inter (text) are served locally. `stage.js` runs the clock and the play and pause button, and `pipeline.js`, `waves.js` and `motion.js` draw the other moving figures. All of them compute what they show. Visitors whose device asks for reduced motion start with still pictures and a play button. Please keep numbered 01 / 02 / 03 sections out of new pages.
 
 ## Run locally
 
@@ -31,7 +33,7 @@ Open [http://localhost:3000](http://localhost:3000).
 .
 ├── .well-known/       Security contact metadata
 ├── assets/
-│   ├── css/           Modular styles and the main import entrypoint
+│   ├── css/           base, home and documents styles, imported by main
 │   ├── fonts/         Self-hosted Inter webfont
 │   ├── images/        Logo and social image assets
 │   └── js/            Small browser behaviours
@@ -55,19 +57,19 @@ Website statements use three clear states:
 - **In development** means implementation work exists but the wider operational claim is not complete.
 - **Research** means the work is exploratory and is not presented as shipped capability.
 
-The current verified foundation is the bounded distributed Mahalanobis batch path. Broader kernel support, production operations, and AI System concepts must keep their development or research labels until fresh evidence supports a change.
+The current verified foundation is fifteen methods on Spark within their written contracts, formula, join and group-total steps, PostgreSQL reads and writes, and one real-data run of 26.1 million public loan records on a single laptop. Clusters, customer installations, many users at once, the AI proof agents and the planned research platform must keep their development or research labels until fresh evidence supports a change.
 
 ## Contact form
 
 The contact form does not submit data to a website backend. It prepares an email and opens the visitor's configured email application.
 
-## Theme preference
+## Theme and motion preferences
 
-The homepage uses the light theme by default. The header switch stores the visitor's light or dark choice in browser local storage under `qalculus-theme`. This preference stays on the visitor's device and is not sent to Qalculus Labs.
+The homepage uses the light theme by default. The header switch stores the visitor's light or dark choice in browser local storage under `qalculus-theme`. This preference stays on the visitor's device and is not sent to Qalculus Labs. The play and pause choice is stored the same way under `qalculus-motion`.
 
 ## Security posture
 
-The public surface is static and has no login, database, upload endpoint, analytics service, or public application API. Inter is self-hosted, so normal page rendering does not contact a third-party font service.
+The public surface is static and has no login, database, upload endpoint, analytics service, or public application API. Both fonts are self-hosted, so normal page rendering does not contact a third-party font service.
 
 The deployment configuration applies a same-origin Content Security Policy, HSTS, clickjacking and MIME-sniffing protection, cross-origin isolation, a restricted permissions policy, explicit cache rules, and a version-pinned Nginx base image. See [SECURITY.md](SECURITY.md) for private reporting instructions and [documents/security.html](documents/security.html) for the public boundary note.
 

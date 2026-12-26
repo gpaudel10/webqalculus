@@ -3,96 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A public research note describing the problem space and validation principles for Qalculus AI Systems.">
-  <title>Qalculus AI Systems — Public research note</title>
+  <meta name="description" content="How the Qalculus maths problem solver works, how it checks itself, and what its first training run showed.">
+  <title>An AI that checks its working | Qalculus Labs</title>
   <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/css/main.css?v=20260629-3">
+  <script src="../assets/js/theme-init.js?v=20261226-3"></script>
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261226-3">
 </head>
 <body class="document-page">
   <header class="document-header">
-    <a class="brand" href="../index.html" aria-label="Qalculus Labs home"><span class="brand-mark"><img src="../assets/images/logo.svg" alt=""></span><span class="brand-name">Qalculus <strong>Labs</strong></span></a>
-    <a class="document-back" href="../index.html#white-paper">← Public documents</a>
+    <a class="brand" href="../index.html"><img src="../assets/images/logo.svg" alt="">Qalculus Labs</a>
+    <a href="../index.html">Back to the website</a>
   </header>
 
   <main class="brief">
     <header class="brief-title">
-      <p class="paper-label">PUBLIC RESEARCH NOTE 01 · 27 JUNE 2026</p>
-      <h1>Qalculus<br><em>AI Systems</em></h1>
-      <p>A separate research programme for efficient, durable memory in long-running AI systems. It is adjacent to Qalculus Data Systems, but it is not presented as a released product.</p>
+      <p class="paper-label">Research note, December 2026</p>
+      <h1>An AI that checks its working</h1>
+      <p>We are building a maths problem solver around one rule: the model does not get to mark its own homework.</p>
     </header>
-
-    <aside class="brief-summary" aria-label="Document summary">
-      <div><span>Status</span><strong>Research and architecture design</strong></div>
-      <div><span>Problem class</span><strong>Long-running agent memory infrastructure</strong></div>
-      <div><span>Disclosure</span><strong>Direction only; implementation details withheld</strong></div>
-    </aside>
 
     <article class="brief-content">
       <section>
-        <p class="brief-index">01</p>
-        <div>
-          <h2>Why a separate AI system</h2>
-          <p>Retrieving old text into a prompt is useful, but it makes a model repeatedly process information it may have seen before. As histories grow, cost, latency, relevance, and privacy become system-level problems.</p>
-          <p>Qalculus AI Systems investigates infrastructure below the prompt layer: ways to preserve and restore useful model state while respecting compatibility, quality, and security boundaries.</p>
-        </div>
+        <h2>The problem</h2>
+        <p>A language model can write a page of confident mathematics with one wrong line in the middle. If you already know the answer, you may spot it. If you don’t, you probably won’t.</p>
+        <p>So we are not trying to build a model that is always right. We want a system that checks what it can, and says clearly what it could not check.</p>
       </section>
 
       <section>
-        <p class="brief-index">02</p>
-        <div>
-          <h2>The research questions</h2>
-          <div class="paper-columns">
-            <div><b>What should persist?</b><p>Distinguish useful state from redundant, noisy, or unsafe history.</p></div>
-            <div><b>When is reuse valid?</b><p>Make model, version, architecture, and execution compatibility explicit.</p></div>
-            <div><b>What quality was lost?</b><p>Measure the effect of selection, compression, and restoration on downstream behaviour.</p></div>
-            <div><b>Who controls the state?</b><p>Design lifecycle, isolation, deletion, and auditability as first-class concerns.</p></div>
-          </div>
-        </div>
+        <h2>How the solver works</h2>
+        <p>Simple rules read the question first. If they cannot make sense of it, the model reads it. Then the model solves the problem.</p>
+        <p>After that, SymPy, a computer algebra program, checks the answer. It also checks the equations in the working that it can compute again. SymPy is not a language model, so it does not get talked into things.</p>
+        <p>Proofs are different. The solver can draft one, but the draft is there for a person to read. We do not call it proved.</p>
       </section>
 
       <section>
-        <p class="brief-index">03</p>
-        <div>
-          <h2>Proposed system boundary</h2>
-          <div class="paper-diagram paper-diagram-ai" role="img" aria-label="AI execution produces reusable state that is evaluated, stored, and later restored only when compatible">
-            <div><small>01</small><strong>AI execution</strong><span>Produces candidate state</span></div>
-            <i>→</i>
-            <div><small>02</small><strong>Quality gate</strong><span>Select + measure</span></div>
-            <i>→</i>
-            <div><small>03</small><strong>State store</strong><span>Isolate + govern</span></div>
-            <i>→</i>
-            <div class="paper-diagram-accent"><small>04</small><strong>Compatible restore</strong><span>Reuse with checks</span></div>
-          </div>
-          <p>The system would sit beside model-serving infrastructure rather than inside the Qalculus Data Systems control plane. Shared mathematical libraries may emerge later, but the products should not be coupled before the AI hypothesis is validated.</p>
-        </div>
+        <h2>Learning from checked work</h2>
+        <p>We also tried letting a very small model (Qwen2.5, with half a billion parameters) train on examples. The question was whether it helps to keep only the examples that pass the check.</p>
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">120 generated problems</th><th scope="col">30 textbook problems</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Before training</th><td>17 right</td><td>8 right</td></tr>
+            <tr><th scope="row">Checked examples, first round</th><td>44</td><td>10</td></tr>
+            <tr><th scope="row">Checked examples, second round</th><td>71</td><td>10</td></tr>
+            <tr><th scope="row">Unchecked examples, first round</th><td>25</td><td>Not tested</td></tr>
+          </tbody>
+        </table>
+        <p>Checking helped. But the gain is narrow. The model got better at the kind of problem it had practised, and we could not measure a real gain on textbook problems. This was also one run with one random start, so we need to repeat it before we lean on the numbers.</p>
       </section>
 
       <section>
-        <p class="brief-index">04</p>
-        <div>
-          <h2>What must be demonstrated</h2>
-          <ul class="brief-list">
-            <li>A measurable latency or compute advantage over a strong text-retrieval baseline.</li>
-            <li>Bounded quality loss on clearly defined tasks, models, and context distributions.</li>
-            <li>Strict rejection of incompatible or stale reusable state.</li>
-            <li>Tenant isolation, encryption, lifecycle controls, and reliable deletion.</li>
-            <li>Honest failure behaviour when reuse is unsafe or no longer beneficial.</li>
-          </ul>
-        </div>
+        <h2>Agents that find, check and validate</h2>
+        <p>The next question is about proofs. We are researching a group of AI agents with different jobs. One searches for a proof. One goes through it step by step, looking for mistakes. One validates the argument as a whole.</p>
+        <p>The hope is that agents with separate jobs catch more than one model checking itself. We do not know yet how far that goes. Several agents can also share the same blind spot, which is one of the things we want to measure.</p>
       </section>
 
       <section>
-        <p class="brief-index">05</p>
-        <div>
-          <h2>Deliberate non-claims</h2>
-          <p>This note does not claim a working database, lossless compression, universal model portability, elimination of hallucinations, or a production-ready security boundary. These are research and engineering questions to test, not features to announce in advance.</p>
-        </div>
+        <h2>What comes next</h2>
+        <ul>
+          <li>A wider mix of generated problems.</li>
+          <li>A fixed exam of about 100 textbook problems.</li>
+          <li>The training experiment again, with several random starts.</li>
+          <li>Larger models that can still run on a laptop.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>What we are not claiming</h2>
+        <p>This is research, not a product. The solver has been tried with a real model on only a few problems. It does not prove theorems, and a check that passes covers only what the algebra program could compute.</p>
       </section>
     </article>
 
     <footer class="brief-footer">
-      <div><span>Programme status</span><p>Qalculus AI Systems remains a separate research and prototyping track.</p></div>
-      <a href="mailto:paudelg09@gmail.com?subject=Qalculus%20AI%20Systems%20research">Contact Us ↗</a>
+      <p>Working on something similar? <a href="mailto:paudelg09@gmail.com?subject=Qalculus%20AI%20research">Write to us</a>.</p>
     </footer>
   </main>
 </body>

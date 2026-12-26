@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Qalculus Labs public security, deployment-boundary, and responsible-disclosure note.">
+  <title>Security and trust note | Qalculus Labs</title>
+  <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+  <script src="../assets/js/theme-init.js?v=20261226-3"></script>
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261226-5">
+</head>
+<body class="document-page">
+  <header class="document-header">
+    <a class="brand" href="../index.html"><img src="../assets/images/logo.svg" alt="">Qalculus Labs</a>
+    <a href="../index.html">Back to the website</a>
+  </header>
+
+  <main class="brief">
+    <header class="brief-title">
+      <p class="paper-label">Security note, reviewed June 2026</p>
+      <h1>Security and its limits</h1>
+      <p>A candid description of the public website, intended product deployment, data-locality goal, and current limitations. This is not an audit or certification.</p>
+    </header>
+
+    <article class="brief-content security-content">
+      <section><h2>Public website</h2><p><code>qalculus.info</code> is designed as a static company and documentation site. It has no product login, customer portal, database, upload surface, analytics service, or public platform API.</p><p>Fonts, scripts, styles, and images are served from the same origin. The theme and motion switches store only local display preferences in the visitor's browser.</p></section>
+
+      <section><h2>Website security review</h2><p>The 29 June 2026 repository review found a small attack surface and no use of inline scripts, inline event handlers, dynamic HTML insertion, remote analytics, or browser network APIs.</p><p>The deployment configuration uses a same-origin Content Security Policy, HSTS, clickjacking and MIME-sniffing protection, cross-origin isolation, a restricted permissions policy, a version-pinned Nginx base image, and a published <code>security.txt</code> contact.</p><ul class="brief-list"><li>Production must serve the configured headers on every response.</li><li>HSTS is effective only after the site is served over valid HTTPS.</li><li>Hosting, DNS, repository access, deployment credentials, and container updates remain operational responsibilities.</li><li>This was a code and configuration review, not an independent penetration test.</li></ul></section>
+
+      <section><h2>Data Systems deployment</h2><p>The intended model separates coordination from computation and places the execution component inside an approved customer or managed environment. Runtime secrets should come from a secrets system, network exposure should be minimised, and infrastructure services should not be exposed as public endpoints.</p></section>
+
+      <section><h2>Data locality</h2><p>For supported workflows, the engineering objective is that raw source records remain in the execution environment while the control plane receives bounded status, diagnostics, and permitted aggregate outputs.</p><p>This objective must be tested for every connector, kernel, sink, log path, and failure mode. It must not be interpreted as an unconditional zero-egress guarantee.</p></section>
+
+      <section><h2>AI research boundary</h2><p>The maths problem solver is a research project. It is not offered as a service, this website does not connect to it, and no production security assurance is claimed.</p></section>
+
+      <section><h2>Current limitations</h2><ul class="brief-list"><li>No SOC 2, ISO 27001, regulatory certification, or independent penetration test is claimed.</li><li>Production readiness must be assessed for the exact deployment and workflow.</li><li>A pilot would require a threat model, dependency review, key-management plan, logging policy, backup design, and operational acceptance criteria.</li><li>Security statements on this page are engineering intentions and present controls, not warranties.</li></ul></section>
+
+      <section><h2>Responsible disclosure</h2><p>To report a potential issue, email <a href="mailto:paudelg09@gmail.com?subject=Security%20report%20for%20Qalculus%20Labs">paudelg09@gmail.com</a> with the affected component, safe reproduction steps, likely impact, and a way to contact you.</p><ul class="brief-list"><li>Do not access, alter, retain, or disclose data that is not yours.</li><li>Do not use destructive testing, denial of service, credential stuffing, or social engineering.</li><li>Allow reasonable time to investigate before public disclosure.</li><li>No bug bounty or payment is currently promised.</li></ul></section>
+    </article>
+
+    <footer class="brief-footer">
+      <p>Found a problem? <a href="mailto:paudelg09@gmail.com?subject=Security%20report%20for%20Qalculus%20Labs">Report it by email</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>

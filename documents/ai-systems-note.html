@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How the Qalculus maths problem solver works, how it checks itself, and what its first training run showed.">
+  <title>An AI that checks its working | Qalculus Labs</title>
+  <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+  <script src="../assets/js/theme-init.js?v=20261226-3"></script>
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261226-5">
+</head>
+<body class="document-page">
+  <header class="document-header">
+    <a class="brand" href="../index.html"><img src="../assets/images/logo.svg" alt="">Qalculus Labs</a>
+    <a href="../index.html">Back to the website</a>
+  </header>
+
+  <main class="brief">
+    <header class="brief-title">
+      <p class="paper-label">Research note, December 2026</p>
+      <h1>An AI that checks its working</h1>
+      <p>The Qalculus AI System begins with a maths problem solver, built around one rule: the model does not get to mark its own homework.</p>
+    </header>
+
+    <article class="brief-content">
+      <section>
+        <h2>The problem</h2>
+        <p>A language model can write a page of confident mathematics with one wrong line in the middle. If you already know the answer, you may spot it. If you don’t, you probably won’t.</p>
+        <p>So we are not trying to build a model that is always right. We want a system that checks what it can, and says clearly what it could not check.</p>
+      </section>
+
+      <section>
+        <h2>How the solver works</h2>
+        <p>Simple rules read the question first. If they cannot make sense of it, the model reads it. Then the model solves the problem.</p>
+        <p>After that, SymPy, a computer algebra program, checks the answer. It also checks the equations in the working that it can compute again. SymPy is not a language model, so it does not get talked into things.</p>
+        <p>Proofs are different. The solver can draft one, but the draft is there for a person to read. We do not call it proved.</p>
+      </section>
+
+      <section>
+        <h2>Learning from checked work</h2>
+        <p>We also tried letting a very small model (Qwen2.5, with half a billion parameters) train on examples. The question was whether it helps to keep only the examples that pass the check.</p>
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">120 generated problems</th><th scope="col">30 textbook problems</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Before training</th><td>17 right</td><td>8 right</td></tr>
+            <tr><th scope="row">Checked examples, first round</th><td>44</td><td>10</td></tr>
+            <tr><th scope="row">Checked examples, second round</th><td>71</td><td>10</td></tr>
+            <tr><th scope="row">Unchecked examples, first round</th><td>25</td><td>Not tested</td></tr>
+          </tbody>
+        </table>
+        <p>Checking helped. But the gain is narrow. The model got better at the kind of problem it had practised, and we could not measure a real gain on textbook problems. This was also one run with one random start, so we need to repeat it before we lean on the numbers.</p>
+      </section>
+
+      <section>
+        <h2>Agents that find, check and validate</h2>
+        <p>A proof is a different kind of thing. It is an argument, and an argument needs someone to push back. We are researching a group of AI agents with different jobs. One searches for a proof. One goes through it step by step, looking for mistakes. One validates the argument as a whole.</p>
+        <p>The hope is that agents with separate jobs catch more than one model checking itself. We do not know yet how far that goes. Several agents can also share the same blind spot, which is one of the things we want to measure.</p>
+      </section>
+
+      <section>
+        <h2>What comes next</h2>
+        <ul>
+          <li>A wider mix of generated problems.</li>
+          <li>A fixed exam of about 100 textbook problems.</li>
+          <li>The training experiment again, with several random starts.</li>
+          <li>Larger models that can still run on a laptop.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>What we are not claiming</h2>
+        <p>This is research, not a product. The solver has been tried with a real model on only a few problems. It does not prove theorems, and a check that passes covers only what the algebra program could compute.</p>
+      </section>
+    </article>
+
+    <footer class="brief-footer">
+      <p>Working on something similar? <a href="mailto:paudelg09@gmail.com?subject=Qalculus%20AI%20research">Write to us</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>

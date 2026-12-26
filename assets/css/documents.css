@@ -1,0 +1,18 @@
+/* Notes, briefs and policy pages: one reading column. */
+.document-header { width: min(760px, 100% - 40px); margin-inline: auto; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.brief { width: min(760px, 100% - 40px); margin-inline: auto; padding: clamp(36px, 7vw, 76px) 0 72px; }
+.brief-title h1 { font-size: clamp(2.2rem, 5.5vw, 3.4rem); }
+.paper-label { margin-bottom: 14px; color: var(--muted); font-size: 0.95rem; }
+.brief-title > p:last-child { margin-top: 20px; color: var(--muted); font-size: 1.15rem; }
+.brief-content > section { padding: 44px 0 0; }
+.brief-content h2 { margin-bottom: 14px; font-size: 1.6rem; }
+.brief-content h3 { margin: 24px 0 4px; font-size: 1.1rem; }
+.brief-content p + p, .brief-content ul + p, .brief-content table + p { margin-top: 14px; }
+.brief-content ul { margin: 14px 0 0; padding-left: 1.2em; }
+.brief-content li { margin-top: 8px; max-width: 62ch; }
+.brief-content li::marker { color: var(--teal); }
+.brief-content code { font-size: 0.92em; overflow-wrap: anywhere; }
+.brief-content table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 0.97rem; }
+.brief-content th, .brief-content td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.brief-content tbody th { width: 38%; font-weight: 600; }
+.brief-footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); }

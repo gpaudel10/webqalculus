@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How the Qalculus Data System works: the methods, what has been tested, and what has not.">
+  <title>Qalculus Data System | How it works</title>
+  <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+  <script src="../assets/js/theme-init.js?v=20261226-3"></script>
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261226-5">
+</head>
+<body class="document-page">
+  <header class="document-header">
+    <a class="brand" href="../index.html"><img src="../assets/images/logo.svg" alt="">Qalculus Labs</a>
+    <a href="../index.html">Back to the website</a>
+  </header>
+
+  <main class="brief">
+    <header class="brief-title">
+      <p class="paper-label">Technical brief, updated December 2026</p>
+      <h1>How the Data System works</h1>
+      <p>A plain account of the Qalculus Data System: what it does, which methods it has, what we have tested, and what we have not.</p>
+    </header>
+
+    <article class="brief-content">
+      <section>
+        <h2>Why we are building it</h2>
+        <p>Most teams have a good home for their data. The analysis on top of it is often harder to follow. Assumptions stay in someone’s head. Copies of the same script drift apart. A few months later somebody asks where a number came from, and the room goes quiet.</p>
+        <p>The Data System is for that moment. It is a layer for the analysis itself, and it works with the tools you already have. Your database, your dashboards and Apache Spark all stay where they are.</p>
+      </section>
+
+      <section>
+        <h2>How a run works</h2>
+        <p>You build a workflow on a canvas: a source, one or more steps, and an output. The system checks it before anything runs. If a step is not supported or two parts do not fit together, it stops and says so.</p>
+        <p>The checked workflow is then signed and sent to an agent inside your environment. The agent verifies the signature and starts the job on Spark, next to the data. In the paths we have tested, Spark reads the raw rows there, and what comes back is job status and a summary of limited size.</p>
+      </section>
+
+      <section>
+        <h2>What comes back</h2>
+        <p>A scientist keeps a lab notebook. Our methods do something similar: every one writes a record of its run, which we call a Derivation Record. It holds the method and its version, the settings, the assumptions, how many rows were used, any warnings, and the summary results.</p>
+        <p>The record helps someone who knows the subject check a result or repeat it. It is not a certificate, and it cannot promise that a method was the right choice for your data.</p>
+      </section>
+
+      <section>
+        <h2>The methods</h2>
+        <p>Fifteen methods can be used in a workflow today.</p>
+        <table>
+          <tbody>
+            <tr><th scope="row">Unusual values and change</th><td>Mahalanobis distance, Hotelling T², CUSUM, KS drift test</td></tr>
+            <tr><th scope="row">Trends and events over time</th><td>Rolling statistics, Kalman filter, peak detection, streaming window statistics</td></tr>
+            <tr><th scope="row">Frequency and rhythm</th><td>Fourier transform, Welch power spectrum, wavelet decomposition</td></tr>
+            <tr><th scope="row">Relationships</th><td>Pearson correlation, rolling covariance, feature-correlation graph</td></tr>
+            <tr><th scope="row">Risk</th><td>Conditional value at risk</td></tr>
+          </tbody>
+        </table>
+        <p>Each one has a written contract that says what goes in, what comes out, and what it assumes. We compare the methods with reference calculations and also test them with bad input.</p>
+      </section>
+
+      <section>
+        <h2>Preparing the data</h2>
+        <p>This is the part often called ETL: extract, transform, load. The system reads the data, changes it, calculates, and writes the result.</p>
+        <p>Three steps change the data before or after a method. Formulas make new columns and filter rows. Joins add columns from a second table. Group totals give counts, sums, averages and more for each group.</p>
+        <p>Formulas can use exact decimal arithmetic, which matters for money. A join stops if a repeated key in the second table would quietly multiply your rows, unless you allow it.</p>
+        <p>Sources are CSV files, Parquet files and PostgreSQL. Results go to a report or a PostgreSQL table. If you name the key columns of that table, running the job again updates the same rows and does not add them twice.</p>
+      </section>
+
+      <section>
+        <h2>What we have tested</h2>
+        <p>All fifteen methods have run through the complete path on Spark. For most of them that includes a run on 100,000 made-up rows.</p>
+        <p>In December 2026 we also used real data: 26,124,552 public US home loan records from 2021. One workflow read the files, cleaned the interest rates, joined each loan with its lender, made totals and wrote two PostgreSQL tables.</p>
+        <table>
+          <tbody>
+            <tr><th scope="row">Result values compared with a separate calculation</th><td>45,292, with no differences</td></tr>
+            <tr><th scope="row">Time from start to finished job</th><td>4 minutes 24 seconds</td></tr>
+            <tr><th scope="row">Computer</th><td>One laptop with one Spark worker, 4 cores and 4 GB for the worker</td></tr>
+            <tr><th scope="row">Interest rates that were missing or marked exempt</th><td>8,081,636, counted in the record</td></tr>
+          </tbody>
+        </table>
+        <p>The separate calculation read the original files and shared no code with the Data System. Both followed the same written definitions, so this test would not catch a wrong definition. The data is the <a href="https://ffiec.cfpb.gov/data-publication/snapshot-national-loan-level-dataset/2021" target="_blank" rel="noreferrer">HMDA 2021 snapshot</a>, published by the FFIEC and the CFPB.</p>
+      </section>
+
+      <section>
+        <h2>What we have not shown yet</h2>
+        <ul>
+          <li>Runs on a cluster with several Spark workers, or with many users at once.</li>
+          <li>Databases other than PostgreSQL, and live streams such as Kafka. Streaming today means Parquet files arriving in a folder.</li>
+          <li>An installation at a customer. The system is still in development.</li>
+          <li>That a method suits your data. That needs someone who knows the data.</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer class="brief-footer">
+      <p>Next: <a href="workflow-whitepaper.html">From a question to a result</a>, a walk through one analysis.</p>
+    </footer>
+  </main>
+</body>
+</html>

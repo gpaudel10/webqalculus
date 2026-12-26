@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A walk through one analysis in the Qalculus Data System, from the question to a result you can check.">
+  <title>From a question to a result | Qalculus Labs</title>
+  <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+  <script src="../assets/js/theme-init.js?v=20261226-3"></script>
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261226-5">
+</head>
+<body class="document-page">
+  <header class="document-header">
+    <a class="brand" href="../index.html"><img src="../assets/images/logo.svg" alt="">Qalculus Labs</a>
+    <a href="../index.html">Back to the website</a>
+  </header>
+
+  <main class="brief">
+    <header class="brief-title">
+      <p class="paper-label">White paper, updated December 2026</p>
+      <h1>From a question to a result</h1>
+      <p>Every analysis is a small journey. This one starts with public home loan data and ends with numbers you can check.</p>
+    </header>
+
+    <article class="brief-content">
+      <section>
+        <h2>The question</h2>
+        <p>How many home loans did each lender report, and how much interest would the loans they made bring in over one year?</p>
+        <p>It sounds simple. But the loans are in one file and the lenders in another, there are 26 million rows, and some of the interest rates are not numbers. This is usually where an analysis turns into a pile of scripts.</p>
+      </section>
+
+      <section>
+        <h2>Connect the data</h2>
+        <p>The workflow starts with two sources, the loan file and the lender file. They stay where they are. You tell the system where to find them, and Spark reads them there.</p>
+      </section>
+
+      <section>
+        <h2>Prepare it</h2>
+        <p>In the rate column, 7,720,294 rows say “NA” and 361,342 say “Exempt”. A formula turns the column into exact decimals and leaves those rows empty. The system counts them, so they do not disappear without anyone noticing.</p>
+        <p>A second formula works out one year of simple interest. This was a test calculation, not what any borrower paid. Then a join adds the lender to each loan. If a lender were listed twice, the job would stop, because the totals would come out too high.</p>
+      </section>
+
+      <section>
+        <h2>Choose the calculation</h2>
+        <p>Here it is a set of totals for each lender: counts, sums, the average, the highest rate and the largest loan. For another question it could be one of the <a href="platform-brief.html">fifteen methods</a>, such as finding unusual rows or a change over time.</p>
+        <p>The system checks the whole workflow before it starts. In our first try we named a column “records”, which is a reserved name. The job was refused with a message that said why.</p>
+      </section>
+
+      <section>
+        <h2>Run it</h2>
+        <p>The workflow is signed, sent to the agent inside the environment, and run on Spark. You can follow the job, cancel it, or run it again. If it fails, it says why.</p>
+        <p>On one laptop the full run took 4 minutes and 24 seconds.</p>
+      </section>
+
+      <section>
+        <h2>Read the result, and how it was made</h2>
+        <p>The totals went into a PostgreSQL table with one row for each of the 4,333 lenders. Next to them is the record of the run: the settings, the row counts, and the 8,081,636 empty rates.</p>
+        <p>The record is what makes the result useful to someone else. They can see what was done and question it.</p>
+        <p>It also leaves work for people. The highest rate in the source data is 4,875 percent, which is hard to believe. The system did not remove it or warn about it, so it is in the averages. Someone who knows the data has to decide what to do with it.</p>
+      </section>
+
+      <section>
+        <h2>Trying it on your own question</h2>
+        <p>If you have something in mind, we would like to start small and start honestly:</p>
+        <ul>
+          <li>Pick one question that matters, and agree how we will know the answer is right.</li>
+          <li>Agree what the data is, where it must stay, and who may see the results.</li>
+          <li>Begin with made-up or safely anonymised data.</li>
+          <li>Compare the result with the way you do it now.</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer class="brief-footer">
+      <p>Have a question like this? <a href="mailto:paudelg09@gmail.com?subject=Qalculus%20Data%20System">Write to us</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>

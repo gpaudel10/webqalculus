@@ -4,7 +4,7 @@ This repository contains the public website for [Qalculus Labs](https://qalculus
 
 The public site presents the current Data System evidence, AI and quantum research, technical documents, and the boundaries between verified work, development, and research.
 
-The site uses plain language and few boxes. The homepage opens with a mountain ridge that is also a made-up series of numbers: `assets/js/ridge.js` draws it and runs a simple peak finder, a rolling average and an outlier check on it. Schibsted Grotesk (headings) and Inter (text) are served locally. `stage.js` runs the clock and the play and pause button, and `pipeline.js`, `waves.js` and `motion.js` draw the other moving figures. All of them compute what they show. Visitors whose device asks for reduced motion start with still pictures and a play button. Please keep numbered 01 / 02 / 03 sections out of new pages.
+The site uses plain language and few boxes. The homepage opens with a mountain ridge that is also a made-up series of numbers: `assets/js/ridge.js` draws it and runs a simple peak finder, a rolling average and an outlier check on it. Schibsted Grotesk (headings) and Inter (text) are served locally. `stage.js` runs the clock and the play and pause button, and `pipeline.js`, `waves.js` and `motion.js` draw the other moving figures. All of them compute what they show. The figures move by default on every device, and the button in the header pauses them. Please keep numbered 01 / 02 / 03 sections out of new pages.
 
 ## Run locally
 

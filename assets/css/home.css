@@ -4,8 +4,8 @@
 .site-header nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 26px; }
 .site-header nav a { padding: 10px 0; color: var(--ink); font-size: 0.97rem; text-decoration: none; }
 .site-header nav a:hover { color: var(--teal); text-decoration: underline; }
-.theme-toggle, .site-header .motion-toggle { min-height: 44px; padding: 0 4px; border: 0; color: var(--muted); background: none; font-size: 0.97rem; cursor: pointer; }
-.theme-toggle:hover, .site-header .motion-toggle:hover { color: var(--ink); }
+.theme-toggle { min-height: 44px; padding: 0 4px; border: 0; color: var(--muted); background: none; font-size: 0.97rem; cursor: pointer; }
+.theme-toggle:hover { color: var(--ink); }
 
 .hero-copy { padding: clamp(28px, 5vh, 60px) 0 0; }
 .hero-copy p { margin-top: 20px; max-width: 54ch; color: var(--muted); font-size: 1.18rem; }
@@ -203,7 +203,7 @@ form small { color: var(--muted); font-size: 0.88rem; }
 }
 
 @media (max-width: 920px) {
-  .site-header .motion-toggle { margin-left: auto; }
+  .theme-toggle { margin-left: auto; }
   .site-header nav { order: 3; width: 100%; margin: 0; }
 }
 
@@ -212,7 +212,7 @@ form small { color: var(--muted); font-size: 0.88rem; }
   .site-header .wrap { gap: 6px; }
   .site-header .brand { gap: 8px; }
   .site-header .brand img { width: 39px; height: 26px; }
-  .theme-toggle, .site-header .motion-toggle { padding: 0 2px; font-size: 0.85rem; }
+  .theme-toggle { padding: 0 2px; font-size: 0.85rem; }
   .site-header nav { justify-content: space-between; gap: 0 6px; }
   .site-header nav a { font-size: 0.84rem; }
   .family li { grid-template-columns: minmax(0, 1fr); }
@@ -223,5 +223,4 @@ form small { color: var(--muted); font-size: 0.88rem; }
 
 @media (max-width: 350px) {
   .site-header .brand { font-size: 0.95rem; }
-  .theme-toggle, .site-header .motion-toggle { font-size: 0.78rem; }
 }

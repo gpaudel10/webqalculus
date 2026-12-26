@@ -6,8 +6,8 @@
   <meta name="description" content="Qalculus Labs public security, deployment-boundary, and responsible-disclosure note.">
   <title>Security and trust note | Qalculus Labs</title>
   <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
-  <script src="../assets/js/theme-init.js?v=20261226-6"></script>
-  <link rel="stylesheet" href="../assets/css/main.css?v=20261226-6">
+  <script src="../assets/js/theme-init.js?v=20261226-7"></script>
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261226-7">
 </head>
 <body class="document-page">
   <header class="document-header">
@@ -23,7 +23,7 @@
     </header>
 
     <article class="brief-content security-content">
-      <section><h2>Public website</h2><p><code>qalculus.info</code> is designed as a static company and documentation site. It has no product login, customer portal, database, upload surface, analytics service, or public platform API.</p><p>Fonts, scripts, styles, and images are served from the same origin. The theme and motion switches store only local display preferences in the visitor's browser.</p></section>
+      <section><h2>Public website</h2><p><code>qalculus.info</code> is designed as a static company and documentation site. It has no product login, customer portal, database, upload surface, analytics service, or public platform API.</p><p>Fonts, scripts, styles, and images are served from the same origin. The theme switch stores only a local display preference in the visitor's browser.</p></section>
 
       <section><h2>Website security review</h2><p>The 29 June 2026 repository review found a small attack surface and no use of inline scripts, inline event handlers, dynamic HTML insertion, remote analytics, or browser network APIs.</p><p>The deployment configuration uses a same-origin Content Security Policy, HSTS, clickjacking and MIME-sniffing protection, cross-origin isolation, a restricted permissions policy, a version-pinned Nginx base image, and a published <code>security.txt</code> contact.</p><ul class="brief-list"><li>Production must serve the configured headers on every response.</li><li>HSTS is effective only after the site is served over valid HTTPS.</li><li>Hosting, DNS, repository access, deployment credentials, and container updates remain operational responsibilities.</li><li>This was a code and configuration review, not an independent penetration test.</li></ul></section>
 

@@ -1,7 +1,7 @@
 // The double-slit experiment. The waves are the sum of small circular waves
 // from each open slit, and particles land with the chance those waves give.
 (() => {
-  const { animate, on, onChange } = window.qalculusStage;
+  const { animate } = window.qalculusStage;
   const figure = document.querySelector("#slits");
   if (!figure) {
     return;
@@ -119,10 +119,6 @@
   };
   const settle = () => {
     clear();
-    if (!on()) {
-      land(1400);
-      drawWave(0.4);
-    }
     describe();
   };
 
@@ -130,31 +126,24 @@
   settle();
   animate(figure, (time) => {
     drawWave(time);
-    if (on()) {
-      // Slowly at first, so single arrivals can be seen, then faster.
-      owed += Math.min(0.05, Math.max(0, time - before)) * Math.min(160, 4 + landed * 0.35);
-      before = time;
-      const count = Math.floor(owed);
-      if (count) {
-        owed -= count;
-        if (landed > 2600) {
-          clear();
-        }
-        land(count);
-        describe();
+    // Slowly at first, so single arrivals can be seen, then faster.
+    owed += Math.min(0.05, Math.max(0, time - before)) * Math.min(160, 4 + landed * 0.35);
+    before = time;
+    const count = Math.floor(owed);
+    if (count) {
+      owed -= count;
+      if (landed > 2600) {
+        clear();
       }
+      land(count);
+      describe();
     }
-  }, 0.4);
+  });
 
   button.addEventListener("click", () => {
     now = now === both ? single : both;
     button.textContent = now === both ? "Cover one slit" : "Open both slits";
     settle();
-  });
-  onChange((moving) => {
-    if (moving && landed >= 1400) {
-      clear();
-    }
   });
 
   let width = hits.clientWidth;

@@ -1,6 +1,6 @@
 // The moving figures on the homepage. Each one computes what it shows.
 (() => {
-  const { add, animate, on } = window.qalculusStage;
+  const { add, animate } = window.qalculusStage;
 
   // Mahalanobis distance: how far a point is from a cloud, given its shape.
   const cloud = document.querySelector("#cloud");
@@ -43,7 +43,7 @@
       probe.setAttribute("cy", y);
       probe.classList.toggle("outside", distance > 2);
       label.textContent = `Distance ${distance.toFixed(1)}: ${distance > 2 ? "unusual" : "fits in"}`;
-    }, 2.2);
+    });
   }
 
   // Grover search on 32 items, simulated exactly. All amplitudes stay real.
@@ -152,7 +152,7 @@
       if (caption.textContent !== text) {
         caption.textContent = text;
       }
-    }, 0);
+    });
   }
 
   // The agents at work on a small proof, one message at a time.
@@ -204,23 +204,21 @@
         signals[i].setAttribute("cx", x1 + (x2 - x1) * back);
         signals[i].setAttribute("cy", y1 + (y2 - y1) * back);
       });
-    }, 1.2);
+    });
   }
 
   // Let each block rise into place the first time it is seen.
-  if (on()) {
-    const arrivals = new IntersectionObserver((entries) => {
-      entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
-        arrivals.unobserve(target);
-        target.classList.add("arrived");
-      });
-    }, { rootMargin: "0px 0px -8% 0px" });
-
-    document.querySelectorAll("main section:not(.hero) .intro, .pipeline, .record, .figures > *, .agents, .notes li").forEach((node) => {
-      if (node.getBoundingClientRect().top > innerHeight) {
-        node.classList.add("arrives");
-        arrivals.observe(node);
-      }
+  const arrivals = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
+      arrivals.unobserve(target);
+      target.classList.add("arrived");
     });
-  }
+  }, { rootMargin: "0px 0px -8% 0px" });
+
+  document.querySelectorAll("main section:not(.hero) .intro, .pipeline, .record, .figures > *, .agents, .notes li").forEach((node) => {
+    if (node.getBoundingClientRect().top > innerHeight) {
+      node.classList.add("arrives");
+      arrivals.observe(node);
+    }
+  });
 })();

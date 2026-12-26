@@ -1,7 +1,7 @@
 // The mountains on the homepage are a made-up series of numbers. The three
 // buttons run real, simple versions of the methods on that series.
 (() => {
-  const { add, animate, on, onChange } = window.qalculusStage;
+  const { add, animate } = window.qalculusStage;
 
   // A small seeded generator, so the ridge is the same on every visit.
   const seeded = (seed) => () => {
@@ -147,17 +147,13 @@
 
     if (interactive) {
       animate(ridge, (time) => {
-        if (outlineLength && time > 2.4 && on()) {
+        if (outlineLength && time > 2.4) {
           const spot = outline.getPointAtLength((((time - 2.4) / 18) % 1) * outlineLength);
           [glow, walker].forEach((dot) => {
             dot.setAttribute("cx", spot.x);
             dot.setAttribute("cy", spot.y);
           });
         }
-      });
-      onChange((moving) => {
-        first = moving;
-        draw();
       });
       buttons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -188,7 +184,7 @@
     entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
       watcher.unobserve(target);
       target.classList.add("seen");
-      if (target.dataset.count && on()) {
+      if (target.dataset.count) {
         count(target);
       }
     });

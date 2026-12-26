@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="How the Qalculus Data System works: the methods, what has been tested, and what has not.">
-  <title>Qalculus Data Systems | Public technical brief</title>
+  <title>Qalculus Data System | How it works</title>
   <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
   <script src="../assets/js/theme-init.js?v=20261226-3"></script>
-  <link rel="stylesheet" href="../assets/css/main.css?v=20261226-3">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261226-5">
 </head>
 <body class="document-page">
   <header class="document-header">
@@ -19,14 +19,14 @@
     <header class="brief-title">
       <p class="paper-label">Technical brief, updated December 2026</p>
       <h1>How the Data System works</h1>
-      <p>What the Qalculus Data System does, which methods it has, what we have tested, and what we have not.</p>
+      <p>A plain account of the Qalculus Data System: what it does, which methods it has, what we have tested, and what we have not.</p>
     </header>
 
     <article class="brief-content">
       <section>
         <h2>Why we are building it</h2>
-        <p>Most teams already have somewhere to store and query their data. The analysis on top is often harder to follow. Assumptions stay in someone’s head, copies of the same script drift apart, and a few months later nobody can say how a number was made.</p>
-        <p>The Data System is a layer for that analysis. It works with the data tools you have. It does not replace your database, your dashboards or Apache Spark.</p>
+        <p>Most teams have a good home for their data. The analysis on top of it is often harder to follow. Assumptions stay in someone’s head. Copies of the same script drift apart. A few months later somebody asks where a number came from, and the room goes quiet.</p>
+        <p>The Data System is for that moment. It is a layer for the analysis itself, and it works with the tools you already have. Your database, your dashboards and Apache Spark all stay where they are.</p>
       </section>
 
       <section>
@@ -37,7 +37,7 @@
 
       <section>
         <h2>What comes back</h2>
-        <p>Every method writes a record of its run, which we call a Derivation Record. It holds the method and its version, the settings, the assumptions, how many rows were used, any warnings, and the summary results.</p>
+        <p>A scientist keeps a lab notebook. Our methods do something similar: every one writes a record of its run, which we call a Derivation Record. It holds the method and its version, the settings, the assumptions, how many rows were used, any warnings, and the summary results.</p>
         <p>The record helps someone who knows the subject check a result or repeat it. It is not a certificate, and it cannot promise that a method was the right choice for your data.</p>
       </section>
 

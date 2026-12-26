@@ -36,6 +36,12 @@ section { padding: clamp(64px, 9vw, 116px) 0; }
 .lead { font-size: 1.15rem; }
 .deep .lead { color: var(--on-deep-muted); }
 
+.family { padding-bottom: 0; }
+.family ul { margin: 44px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--deep-line); }
+.family li { padding: 22px 0; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: baseline; gap: 4px 32px; border-bottom: 1px solid var(--deep-line); }
+.family li a { font: 650 1.45rem/1.25 var(--display); }
+.family li p { color: var(--on-deep-muted); }
+
 /* Read, prepare, calculate, write. pipeline.js moves the chips from port to port. */
 .pipeline { position: relative; margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr) 268px; gap: 52px; align-items: stretch; }
 .inside { position: relative; padding: 54px 26px 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; border: 1.5px dashed var(--on-deep-muted); border-radius: 14px; }
@@ -122,6 +128,7 @@ section { padding: clamp(64px, 9vw, 116px) 0; }
 
 .platform { background: var(--field); }
 #platform svg { width: 100%; }
+.platform h3 { margin: 18px 0 8px; }
 .link { stroke: var(--teal); stroke-width: 1.4; opacity: 0.5; }
 .signal { fill: var(--gold); stroke: var(--deep); stroke-width: 1.2; }
 .node circle { fill: var(--deep); }
@@ -197,16 +204,26 @@ form small { color: var(--muted); font-size: 0.88rem; }
   .report .port { left: auto; right: 57px; top: 0; }
 }
 
+@media (max-width: 920px) {
+  .site-header .motion-toggle { margin-left: auto; }
+  .site-header nav { order: 3; width: 100%; margin: 0; }
+}
+
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .site-header .wrap { gap: 6px; }
   .site-header .brand { gap: 8px; }
   .site-header .brand img { width: 39px; height: 26px; }
-  .site-header .motion-toggle { margin-left: auto; }
   .theme-toggle, .site-header .motion-toggle { padding: 0 2px; font-size: 0.85rem; }
-  .site-header nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: 0 6px; }
+  .site-header nav { justify-content: space-between; gap: 0 6px; }
   .site-header nav a { font-size: 0.84rem; }
+  .family li { grid-template-columns: minmax(0, 1fr); }
   .questions > div { grid-template-columns: 72px minmax(0, 1fr); }
   .questions svg { width: 72px; }
   .questions p { grid-column: 1 / -1; }
+}
+
+@media (max-width: 350px) {
+  .site-header .brand { font-size: 0.95rem; }
+  .theme-toggle, .site-header .motion-toggle { font-size: 0.78rem; }
 }

@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
 
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML_FILES = (ROOT / "index.html", *(ROOT / "documents").glob("*.html"))
+HTML_FILES = (ROOT / "index.html", ROOT / "404.html", *(ROOT / "documents").glob("*.html"))
 JS_FILES = tuple((ROOT / "assets" / "js").glob("*.js"))
 
 REQUIRED_HEADER_MARKERS = (
@@ -106,7 +107,34 @@ def check_headers() -> list[str]:
                 errors.append(f"{name}: missing {marker}")
         if "fonts.googleapis.com" in source or "fonts.gstatic.com" in source:
             errors.append(f"{name}: remote Google Fonts source remains")
+    if "add_header_inherit merge;" not in sources["nginx.conf"]:
+        errors.append("nginx.conf: asset locations would drop the security headers")
     return errors
+
+
+def read_headers_file() -> dict[str, dict[str, str]]:
+    rules: dict[str, dict[str, str]] = {}
+    current: dict[str, str] = {}
+    for line in (ROOT / "_headers").read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        if line.startswith(" "):
+            key, value = line.strip().split(": ", 1)
+            current[key] = value
+        else:
+            current = rules.setdefault(line.strip().replace("/*", "/(.*)"), {})
+    return rules
+
+
+def check_vercel() -> list[str]:
+    config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+    rules = {
+        rule["source"]: {item["key"]: item["value"] for item in rule["headers"]}
+        for rule in config["headers"]
+    }
+    if rules != read_headers_file():
+        return ["vercel.json: headers differ from _headers"]
+    return []
 
 
 def check_security_metadata() -> list[str]:
@@ -121,8 +149,8 @@ def check_security_metadata() -> list[str]:
         errors.append("self-hosted Inter font is missing or unexpectedly small")
 
     dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
-    if "FROM nginx:1.30.3-alpine" not in dockerfile:
-        errors.append("Dockerfile must use the reviewed Nginx 1.30.3 Alpine tag")
+    if "FROM nginx:1.30.9-alpine" not in dockerfile:
+        errors.append("Dockerfile must use the reviewed Nginx 1.30.9 Alpine tag")
     return errors
 
 
@@ -131,6 +159,7 @@ def main() -> None:
         *check_html(),
         *check_javascript(),
         *check_headers(),
+        *check_vercel(),
         *check_security_metadata(),
     ]
     if errors:

@@ -1,0 +1,10 @@
+# Publish only the website itself.
+/*
+!/index.html
+!/404.html
+!/robots.txt
+!/sitemap.xml
+!/vercel.json
+!/assets
+!/documents
+!/.well-known

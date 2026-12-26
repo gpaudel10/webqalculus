@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d4147">
-  <meta name="description" content="Qalculus Labs builds tools for mathematical data analysis that run where your data already is, and studies how AI can solve maths problems and check its own work. Based in Nepal.">
+  <meta name="description" content="Qalculus Labs is a small lab in Nepal working on data systems, AI that shows its working, open research questions and quantum experiments.">
   <meta property="og:title" content="Qalculus Labs | Mathematics for everyday work">
-  <meta property="og:description" content="Tools for mathematical data analysis that run where your data already is, and research into AI that checks its own mathematics.">
+  <meta property="og:description" content="A small lab in Nepal working on data systems, AI that shows its working, open research questions and quantum experiments.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://qalculus.info/">
   <meta property="og:image" content="https://qalculus.info/assets/images/social-card.png?v=20261226-3">
   <title>Qalculus Labs | Mathematics for everyday work</title>
   <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
   <script src="assets/js/theme-init.js?v=20261226-3"></script>
-  <link rel="stylesheet" href="assets/css/main.css?v=20261226-3">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261226-5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,8 +24,8 @@
       <nav aria-label="Main">
         <a href="#data-system">Data</a>
         <a href="#ai">AI</a>
-        <a href="#quantum">Quantum</a>
         <a href="#research">Research</a>
+        <a href="#quantum">Quantum</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -38,7 +38,7 @@
     <section class="hero">
       <div class="wrap hero-copy">
         <h1>Mathematics for everyday work.</h1>
-        <p>We’re a small lab in Nepal. We build tools that help people get answers from their data and see how each answer was worked out.</p>
+        <p>We’re a small lab in Nepal. We love a good answer, and we love it more when you can see how it was found.</p>
       </div>
       <div class="ridge" id="signal"></div>
       <div class="deep">
@@ -54,13 +54,28 @@
       </div>
     </section>
 
+    <section class="deep family" aria-labelledby="family-title">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="family-title">One curiosity, four paths.</h2>
+          <p class="lead">A number can move money, change a treatment or settle an argument. We think you should be able to ask it where it came from. That wish runs through everything we do.</p>
+        </div>
+        <ul>
+          <li><a href="#data-system">Qalculus Data System</a><p>Careful mathematics that travels to your data and keeps notes along the way.</p></li>
+          <li><a href="#ai">Qalculus AI System</a><p>A maths problem solver that has to show its working, and gets checked.</p></li>
+          <li><a href="#research">Qalculus Research</a><p>The open questions we keep coming back to, and the platform we hope to build for them.</p></li>
+          <li><a href="#quantum">Qalculus Quantum</a><p>Small experiments with the strangest physics we know.</p></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="deep" id="data-system" aria-labelledby="data-title">
       <div class="wrap">
         <div class="split">
         <div class="intro">
-          <h2 id="data-title">The mathematics goes to your data.</h2>
-          <p class="lead">The Qalculus Data System is a workbench for data analysis. You connect the steps on a canvas: read the data, prepare it, calculate, then write the results or make a report. The work runs on Apache Spark inside your own environment.</p>
-          <p>If you work with data, you may know most of this as ETL: extract, transform, load. We put tested mathematics in the middle of it.</p>
+          <h2 id="data-title">The Data System brings the mathematics to your data.</h2>
+          <p class="lead">Data is heavy, and often it’s private. So we leave it where it lives and send the mathematics there. You draw the work on a canvas: read, prepare, calculate, then write the results or make a report. Apache Spark does the heavy lifting inside your own environment.</p>
+          <p>Engineers will know the shape of it as ETL: extract, transform, load. We put tested mathematics in the middle and ask it to keep notes. When someone asks about a result later, you can open its record and see the settings, the assumptions and the warnings.</p>
         </div>
         <figure class="cloud" id="cloud">
           <svg viewBox="0 0 400 260" aria-hidden="true"></svg>
@@ -117,37 +132,37 @@
       <div class="wrap">
         <div class="intro">
           <h2 id="questions-title">Start with a question.</h2>
-          <p class="lead">Fifteen methods work in the system today. These are the kinds of questions they help with.</p>
+          <p class="lead">You don’t have to know the name of a method to need one. Fifteen of them work in the system today, and these are the questions they help with.</p>
         </div>
 
         <div class="questions">
           <div>
             <svg viewBox="0 0 96 48" aria-hidden="true"><path class="sketch" pathLength="1" d="M14 30c0-10 12-17 28-17s26 6 26 15-12 15-28 15S14 39 14 30Z"/><path d="M30 27h.1M40 33h.1M45 24h.1M54 30h.1M37 21h.1M27 34h.1"/><circle class="dot" cx="84" cy="10" r="5"/></svg>
             <h3>Is something out of the ordinary?</h3>
-            <p>Mahalanobis distance, Hotelling T², CUSUM change detection and the KS drift test.</p>
+            <p>Find the reading that doesn’t belong, or the week a process began to drift. Mahalanobis distance, Hotelling T², CUSUM change detection and the KS drift test.</p>
           </div>
           <div>
             <svg viewBox="0 0 96 48" aria-hidden="true"><path class="sketch" pathLength="1" d="M4 40C20 38 26 28 38 28s16 4 26-6 14-12 28-14"/><circle class="dot" cx="92" cy="8" r="4"/></svg>
             <h3>Where are things heading?</h3>
-            <p>Rolling statistics, Kalman filtering, peak detection, and window statistics for files that keep arriving.</p>
+            <p>See the slow movement underneath the daily noise. Rolling statistics, Kalman filtering, peak detection, and window statistics for files that keep arriving.</p>
           </div>
           <div>
             <svg viewBox="0 0 96 48" aria-hidden="true"><path class="sketch" pathLength="1" d="M4 24c5-22 10-22 15 0s10 22 15 0 10-22 15 0 10 22 15 0 10-22 15 0 9 18 13 6"/></svg>
             <h3>Is there a rhythm in it?</h3>
-            <p>Fourier transform, Welch power spectrum and wavelets.</p>
+            <p>Seasons return and machines hum. Look for the pattern that repeats. Fourier transform, Welch power spectrum and wavelets.</p>
           </div>
           <div>
             <svg viewBox="0 0 96 48" aria-hidden="true"><path class="sketch" pathLength="1" d="M4 34c14 0 16-20 30-20s16 14 28 14 16-16 30-16"/><path class="sketch" pathLength="1" d="M4 44c14 0 16-20 30-20s16 14 28 14 16-16 30-16"/></svg>
             <h3>What moves together?</h3>
-            <p>Pearson correlation, rolling covariance, and a graph of how your features relate.</p>
+            <p>Two things that rise and fall together give you a clue, though not yet a cause. Pearson correlation, rolling covariance, and a graph of how your features relate.</p>
           </div>
           <div>
             <svg viewBox="0 0 96 48" aria-hidden="true"><path class="sketch" pathLength="1" d="M4 43c18 0 20-35 36-35s18 27 32 32c6 2 12 3 20 3"/><circle class="dot" cx="80" cy="34" r="4"/></svg>
             <h3>How bad could a bad day be?</h3>
-            <p>Conditional value at risk, the average of the worst losses.</p>
+            <p>Averages are kind to bad days. Conditional value at risk looks only at the worst losses and tells you what they cost on average.</p>
           </div>
         </div>
-        <p class="after">Before any of that, you can tidy the data: write formulas, join two tables and add up totals by group. Results can go into a report or back into PostgreSQL. <a href="documents/platform-brief.html">Read how it works</a></p>
+        <p class="after">Real data rarely arrives tidy, so you can write formulas, join two tables and add up totals by group first. Results can go into a report or back into PostgreSQL. <a href="documents/platform-brief.html">Read how it works</a></p>
       </div>
     </section>
 
@@ -156,7 +171,7 @@
         <div class="copy">
           <p class="big" data-count="26124552">26,124,552</p>
           <h2 id="tested-title">real loan records, checked against a separate calculation.</h2>
-          <p>In December 2026 we gave the system a year of public US home loan data. It joined the loans with their lenders and worked out totals for every lender, state and loan type. Then we did the same sums another way, with code that shares nothing with ours. Every value matched.</p>
+          <p>We don’t like asking people to take our word for it. So in December 2026 we gave the system a year of public US home loan data. It joined the loans with their lenders and worked out totals for every lender, state and loan type. Then we did the same sums another way, with code that shares nothing with ours. Every value matched.</p>
           <p>That was one laptop, though. We haven’t yet tested a full cluster or many people working at once, and the system is still in development.</p>
         </div>
         <div class="record">
@@ -175,9 +190,9 @@
     <section id="ai" aria-labelledby="ai-title">
       <div class="wrap split">
         <div class="intro">
-          <h2 id="ai-title">An AI that has to show its working.</h2>
-          <p class="lead">Language models can sound sure and still get the maths wrong. We’re building a problem solver where the model’s answer isn’t the last word. The model solves the problem, then a separate algebra program checks the answer and the equations it can work out again.</p>
-          <p>We’re also researching AI agents with different jobs. One looks for a proof, another checks each step, and a third validates the whole argument. For now, a proof is only a draft until a person has read it.</p>
+          <h2 id="ai-title">The AI System has to show its working.</h2>
+          <p class="lead">A language model can be wrong in a beautiful, confident voice. So in our maths problem solver, the model doesn’t mark its own homework. It solves the problem, then a separate algebra program checks the answer and the equations it can work out again.</p>
+          <p>Proofs ask for more patience. We’re researching a small team of AI agents: one looks for a proof, one goes through it line by line, and one asks whether the whole argument holds together. Until a person has read it, we call it a draft.</p>
           <p>The solver works in early tests with a small model. The team of agents is research. <a href="documents/ai-systems-note.html">Read what we’ve learned so far</a></p>
         </div>
         <div class="agents" id="agents">
@@ -196,17 +211,38 @@
       </div>
     </section>
 
+    <section class="platform" id="research" aria-labelledby="research-title">
+      <div class="wrap split">
+        <div class="intro">
+          <h2 id="research-title">Research is where we keep the open questions.</h2>
+          <p class="lead">Some questions don’t come with a tool. We read what others have found, build a small version ourselves, and then try to break it. When an idea fails, that’s worth writing down too.</p>
+          <ul class="parts">
+            <li><strong>How sure should we be?</strong> An honest range around an answer can be more useful than the answer alone.</li>
+            <li><strong>What caused what?</strong> Data shows us what moves together. Why it does is much harder to see.</li>
+            <li><strong>Does data have a shape?</strong> Geometry and topology may notice what averages smooth away.</li>
+            <li><strong>Can we learn together and keep our data to ourselves?</strong> Hospitals and banks would both like to know.</li>
+          </ul>
+          <p>These are questions on our desk, not features you can use. <a href="documents/research.html">Read how we work on them</a></p>
+        </div>
+        <div>
+          <div id="platform" aria-hidden="true"><svg viewBox="0 -14 520 374"></svg></div>
+          <h3>A place for all four to meet</h3>
+          <p>We’re planning one research platform where mathematics, AI, distributed data and quantum computing can work on the same question. It doesn’t exist yet. You’re looking at how we picture it.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="deep quantum" id="quantum" aria-labelledby="quantum-title">
       <div class="wrap">
         <div class="intro">
-          <h2 id="quantum-title">The quantum playground.</h2>
-          <p class="lead">Some things we study simply because we want to understand them. We run small quantum experiments on free simulators, and check each one against an answer that is already known.</p>
+          <h2 id="quantum-title">Quantum is where we go to play.</h2>
+          <p class="lead">The quantum world sounds wrong the first time you hear about it, which may be why we can’t leave it alone. We build small experiments on free simulators and check each one against an answer that is already known.</p>
         </div>
 
         <div id="slits">
           <div class="bench" aria-hidden="true"><canvas class="wave"></canvas><canvas class="hits"></canvas></div>
           <div class="under">
-            <p>Particles arrive one at a time, and stripes appear.</p>
+            <p>Particles arrive one at a time, and somehow stripes appear.</p>
             <div class="choices"><button class="go" type="button">Cover one slit</button></div>
           </div>
         </div>
@@ -229,23 +265,7 @@
           </div>
         </div>
 
-        <p class="after">Those two come from our own experiments. We also look at geometry in molecules, at qubits that lose energy, and at better ways to train a quantum circuit. This is research and learning. It isn’t part of the Data System. <a href="documents/quantum-playground.html">Read about the five experiments</a></p>
-      </div>
-    </section>
-
-    <section class="platform" id="research" aria-labelledby="platform-title">
-      <div class="wrap split">
-        <div class="intro">
-          <h2 id="platform-title">What we want to build next.</h2>
-          <p class="lead">We’re planning one research platform where mathematics, AI, distributed data and quantum computing can work on the same question. It doesn’t exist yet. These are the pieces we already have.</p>
-          <ul class="parts">
-            <li><strong>Mathematics:</strong> fifteen methods, each with its assumptions written down.</li>
-            <li><strong>Distributed data:</strong> a workbench that runs on Spark, next to the data.</li>
-            <li><strong>AI:</strong> a problem solver whose answers get checked.</li>
-            <li><strong>Quantum:</strong> five small experiments with known answers.</li>
-          </ul>
-        </div>
-        <div id="platform" aria-hidden="true"><svg viewBox="0 -14 520 374"></svg></div>
+        <p class="after">Those two come from our own experiments. We also look at geometry in molecules, at qubits that lose energy, and at better ways to train a quantum circuit. We do this to learn, and it isn’t part of the Data System. <a href="documents/quantum-playground.html">Read about the five experiments</a></p>
       </div>
     </section>
 
@@ -253,13 +273,14 @@
       <div class="wrap split">
         <div class="intro">
           <h2 id="about-title">Hello from Nepal.</h2>
-          <p class="lead">We like understanding how things work. That curiosity is what brought us to data systems, computational mathematics, AI and quantum physics.</p>
-          <p>We’re still early. We share what we’ve tested and what we haven’t, and we’re always glad to meet people interested in the same questions.</p>
+          <p class="lead">From here, a line of mountains is never far from your thoughts. A ridge looks wild from a distance, but follow it slowly and you can learn its shape. We feel much the same about data, proofs and particles.</p>
+          <p>We’re small and still early. We’ll always tell you what we’ve tested and what we haven’t, and we’re glad to meet anyone who enjoys the same questions.</p>
         </div>
         <ul class="notes" aria-label="Things to read">
           <li><a href="documents/platform-brief.html">How the Data System works</a><p>The design, the methods, and what we’ve tested.</p></li>
           <li><a href="documents/workflow-whitepaper.html">From a question to a result</a><p>A walk through one analysis, step by step.</p></li>
           <li><a href="documents/ai-systems-note.html">An AI that checks its working</a><p>How the solver works, and an honest first result.</p></li>
+          <li><a href="documents/research.html">The questions on our desk</a><p>What we wonder about, and how an idea earns its place.</p></li>
           <li><a href="documents/quantum-playground.html">The quantum playground</a><p>Five small experiments and what they showed.</p></li>
           <li><a href="documents/security.html">Security</a><p>How this site works and how to report a problem.</p></li>
         </ul>
@@ -270,7 +291,7 @@
       <div class="wrap split">
         <div class="intro">
           <h2 id="contact-title">Tell us what you’re working on.</h2>
-          <p class="lead">Maybe you have data that’s hard to make sense of, or a question you’d like to think through with someone. Write to us.</p>
+          <p class="lead">If you’re an engineer, bring us the pipeline nobody quite trusts. If you’re a researcher, bring the question that keeps you up. If you’re a scientist, bring the measurements that refuse to make sense. We’d love to think about it with you.</p>
           <p><a class="email" href="mailto:paudelg09@gmail.com">paudelg09@gmail.com</a></p>
           <p><a href="https://np.linkedin.com/in/gyanendra-paudel-824b59177" target="_blank" rel="noreferrer">LinkedIn</a> and <a href="https://github.com/gpaudel10/qalculus" target="_blank" rel="noreferrer">GitHub</a></p>
         </div>
@@ -281,8 +302,9 @@
           <label>What is it about?
             <select id="contact-topic" name="topic" required>
               <option>Data System</option>
-              <option>AI research</option>
-              <option>Quantum playground</option>
+              <option>AI System</option>
+              <option>Research</option>
+              <option>Quantum</option>
               <option>Working together</option>
               <option>Something else</option>
             </select>

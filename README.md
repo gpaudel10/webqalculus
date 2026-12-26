@@ -40,9 +40,12 @@ Open [http://localhost:3000](http://localhost:3000).
 ├── documents/         Public technical and website documents
 ├── scripts/           Packaging utilities
 ├── index.html         Main website
+├── 404.html           Page for addresses that do not exist
 ├── Dockerfile         Nginx container build
 ├── nginx.conf         Static-site server and security headers
 ├── _headers           Security headers for compatible static hosts
+├── vercel.json        The same headers for Vercel, which ignores _headers
+├── .vercelignore      Limits a Vercel deployment to the website files
 ├── robots.txt         Search crawler rules
 └── sitemap.xml        Public URL index
 ```

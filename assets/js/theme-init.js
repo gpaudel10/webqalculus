@@ -14,7 +14,7 @@
     root.dataset.theme = "dark";
   }
 
-  // Follow the visitor's device setting until they choose for themselves.
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  root.dataset.motion = read("qalculus-motion") || (still ? "off" : "on");
+  // The figures move by default. The pause button in the header stops them, and
+  // that choice is kept for the next visit.
+  root.dataset.motion = read("qalculus-motion") === "off" ? "off" : "on";
 })();

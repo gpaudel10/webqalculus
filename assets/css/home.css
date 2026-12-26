@@ -23,8 +23,6 @@
 .deep a { color: var(--on-deep); }
 .try { padding: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .try p { flex: 1 1 320px; color: var(--on-deep-muted); font-size: 1rem; }
-.play-here { display: none; }
-[data-motion="off"] .play-here { min-height: 44px; padding: 0 18px; display: block; border: 0; border-radius: 8px; color: #222e38; background: var(--on-deep); font-weight: 600; cursor: pointer; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .choices button { min-height: 44px; padding: 0 16px; border: 1px solid var(--deep-line); border-radius: 8px; color: var(--on-deep); background: none; cursor: pointer; transition: background 160ms ease; }
 .choices button:hover { background: var(--deep-line); }

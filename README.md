@@ -4,7 +4,7 @@ This repository contains the public website for [Qalculus Labs](https://qalculus
 
 The public site presents the current Data System evidence, AI and quantum research, technical documents, and the boundaries between verified work, development, and research.
 
-The site uses plain language and few boxes. The homepage opens with a mountain ridge that is also a made-up series of numbers: `assets/js/ridge.js` draws it and runs a simple peak finder, a rolling average and an outlier check on it. Schibsted Grotesk (headings) and Inter (text) are served locally. `stage.js` runs the clock and the play and pause button, and `pipeline.js`, `waves.js` and `motion.js` draw the other moving figures. All of them compute what they show. The figures move by default on every device, and the button in the header pauses them. Please keep numbered 01 / 02 / 03 sections out of new pages.
+The site uses plain language and few boxes. The homepage opens with a mountain ridge that is also a made-up series of numbers: `assets/js/ridge.js` draws it and runs a simple peak finder, a rolling average and an outlier check on it. Schibsted Grotesk (headings) and Inter (text) are served locally. `stage.js` runs the clock, and `pipeline.js`, `waves.js` and `motion.js` draw the other moving figures. All of them compute what they show. The figures always move, on every device. Please keep numbered 01 / 02 / 03 sections out of new pages.
 
 ## Run locally
 
@@ -66,9 +66,9 @@ The current verified foundation is fifteen methods on Spark within their written
 
 The contact form does not submit data to a website backend. It prepares an email and opens the visitor's configured email application.
 
-## Theme and motion preferences
+## Theme preference
 
-The homepage uses the light theme by default. The header switch stores the visitor's light or dark choice in browser local storage under `qalculus-theme`. This preference stays on the visitor's device and is not sent to Qalculus Labs. The play and pause choice is stored the same way under `qalculus-motion`.
+The homepage uses the light theme by default. The header switch stores the visitor's light or dark choice in browser local storage under `qalculus-theme`. This preference stays on the visitor's device and is not sent to Qalculus Labs.
 
 ## Security posture
 

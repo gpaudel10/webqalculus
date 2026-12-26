@@ -13,8 +13,4 @@
   if (read("qalculus-theme") === "dark") {
     root.dataset.theme = "dark";
   }
-
-  // The figures move by default. The pause button in the header stops them, and
-  // that choice is kept for the next visit.
-  root.dataset.motion = read("qalculus-motion") === "off" ? "off" : "on";
 })();

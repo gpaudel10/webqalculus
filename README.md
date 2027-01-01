@@ -1,10 +1,49 @@
 # Qalculus Labs website
 
-This repository contains the public website for [Qalculus Labs](https://qalculus.info/). It is a small static site built with HTML, CSS, and a few short JavaScript files.
+This is the public website of Qalculus Labs. It is a small static site made of HTML, CSS and a few short JavaScript files, with no build step and no backend.
 
-The public site presents the current Data System evidence, AI and quantum research, technical documents, and the boundaries between verified work, development, and research.
+**Live site:** [qalculuslabs.vercel.app](https://qalculuslabs.vercel.app/)
 
-The site uses plain language and few boxes. The homepage opens with a mountain ridge that is also a made-up series of numbers: `assets/js/ridge.js` draws it and runs a simple peak finder, a rolling average and an outlier check on it. Schibsted Grotesk (headings) and Inter (text) are served locally. `stage.js` runs the clock, and `pipeline.js`, `waves.js` and `motion.js` draw the other moving figures. All of them compute what they show. The figures always move, on every device. Please keep numbered 01 / 02 / 03 sections out of new pages.
+## Current status
+
+Last updated on 1 January 2027.
+
+- The website is finished for now and live on Vercel.
+- `main` and `dev_branch` hold the same files.
+- The homepage presents four parts: Qalculus Data System, Qalculus AI System, Qalculus Research and Qalculus Quantum. Nine longer pages are in `documents/`.
+- The pages were tested in Chrome and Edge at simulated phone, tablet and laptop sizes, from 320 to 2560 px wide. Safari and real phones have not been tested.
+- The security settings were reviewed by us. Nobody independent has tested them.
+
+### Still open
+
+- **Domain:** the site runs on its Vercel address for now. The homepage, `documents/security.html`, `sitemap.xml`, `robots.txt` and `security.txt` already name `qalculus.info`. Connect that domain in Vercel, or change those addresses to the one you use.
+- **Real devices:** open the live site on an iPhone and an Android phone.
+- **Descriptions:** the words about the four parts may be updated as the work moves on.
+
+## Publish a change
+
+Vercel publishes `main`. A push to `main` updates the live site by itself, usually within a minute.
+
+1. Make the change on `dev_branch` and look at it locally.
+2. Run `python -B scripts/security_check.py`.
+3. If you changed a CSS or JavaScript file, raise the `?v=` number wherever that file is loaded. For `base.css`, `home.css` or `documents.css`, raise it in `assets/css/main.css`, and raise the number of `main.css` in every HTML page. Otherwise visitors may keep the old file.
+4. Commit and push `dev_branch`.
+5. Merge it into `main` and push `main`. The two branches began with separate histories, so use a normal merge and never a force push.
+
+If the live site doesn't change, check in Vercel under **Settings > Git** that this repository is connected and that the production branch is `main`. Then use **Deployments > Create Deployment** with `main`. **Redeploy** only builds the old version again.
+
+Commit messages start with `ADDED:` or `MODIFIED:`.
+
+## Design decisions
+
+- Keep it simple, natural and human, with warm and honest sentences for researchers, engineers and scientists.
+- Use few boxes, and no numbered 01 / 02 / 03 sections.
+- Keep the mountain on the first page. The ridge is also a made-up series of numbers: `ridge.js` draws it and runs a simple peak finder, a rolling average and an outlier check on it.
+- The figures always move, on every device, even when it asks for reduced motion. There is no play or pause button. `stage.js` runs the clock, and `pipeline.js`, `waves.js` and `motion.js` draw the other figures. All of them compute what they show.
+- The homepage menu stays at the top while scrolling. If its height changes, change `scroll-padding-top` in `home.css` too, so that links still stop just below it.
+- Quantum means the quantum playground. AI means the mathematics problem solver and the agents that find, check and validate proofs.
+- The joint research platform is a plan, so the site describes it as one.
+- The fonts, Schibsted Grotesk for headings and Inter for text, are served from this repository.
 
 ## Run locally
 
@@ -34,11 +73,11 @@ Open [http://localhost:3000](http://localhost:3000).
 ├── .well-known/       Security contact metadata
 ├── assets/
 │   ├── css/           base, home and documents styles, imported by main
-│   ├── fonts/         Self-hosted Inter webfont
+│   ├── fonts/         Self-hosted Inter and Schibsted Grotesk fonts
 │   ├── images/        Logo and social image assets
 │   └── js/            Small browser behaviours
 ├── documents/         Public technical and website documents
-├── scripts/           Packaging utilities
+├── scripts/           Security check and packaging
 ├── index.html         Main website
 ├── 404.html           Page for addresses that do not exist
 ├── Dockerfile         Nginx container build
@@ -46,6 +85,8 @@ Open [http://localhost:3000](http://localhost:3000).
 ├── _headers           Security headers for compatible static hosts
 ├── vercel.json        The same headers for Vercel, which ignores _headers
 ├── .vercelignore      Limits a Vercel deployment to the website files
+├── CONTRIBUTING.md    Rules for changing claims and pages
+├── SECURITY.md        How to report a security problem
 ├── robots.txt         Search crawler rules
 └── sitemap.xml        Public URL index
 ```
@@ -74,7 +115,9 @@ The homepage uses the light theme by default. The header switch stores the visit
 
 The public surface is static and has no login, database, upload endpoint, analytics service, or public application API. Both fonts are self-hosted, so normal page rendering does not contact a third-party font service.
 
-The deployment configuration applies a same-origin Content Security Policy, HSTS, clickjacking and MIME-sniffing protection, cross-origin isolation, a restricted permissions policy, explicit cache rules, and a version-pinned Nginx base image. See [SECURITY.md](SECURITY.md) for private reporting instructions and [documents/security.html](documents/security.html) for the public boundary note.
+The deployment configuration applies a same-origin Content Security Policy, HSTS, clickjacking and MIME-sniffing protection, cross-origin isolation, a restricted permissions policy, explicit cache rules, and a version-pinned Nginx base image. The headers are written in three places: `vercel.json` for the live site, `_headers` and `nginx.conf`. Change them together; the security check compares `vercel.json` with `_headers`. `.vercelignore` is a list of what may be published, so a new file in the root must be added there.
+
+See [SECURITY.md](SECURITY.md) for private reporting instructions and [documents/security.html](documents/security.html) for the public boundary note.
 
 These controls reduce exposure but are not an independent penetration test or certification. Production security also depends on DNS, TLS, hosting, repository access, deployment credentials, and timely base-image updates.
 
